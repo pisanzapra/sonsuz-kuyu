@@ -27,13 +27,7 @@ Bölüm sırası Sakurai'nin *Modern Quantum Mechanics* kitabını izler.
 
 ## Kullanım
 
-`index.html` dosyasını indirip tarayıcıda aç. Kurulum gerekmez. Formüllerin ve yazı tipinin yüklenmesi için internet bağlantısı gerekir.
-
-### GitHub Pages ile site yapmak
-
-1. **Settings → Pages** sayfasını aç.
-2. **Deploy from a branch** seçeneğini seç.
-3. Dal olarak **main**, klasör olarak **/ (root)** seç ve kaydet.
+https://pisanzapra.github.io/sonsuz-kuyu/ linkine tıkla. Formüllerin ve yazı tipinin yüklenmesi için internet bağlantısı gerekir.
 
 ## Notların nerede saklanır?
 
@@ -41,8 +35,8 @@ Bu depodaki sürümde yazdığın notlar ve işaretler yalnızca kullandığın 
 
 ## Teknik
 
-Tek bir HTML dosyasıdır, derleme adımı yoktur. Formüller [KaTeX](https://katex.org) ile çizilir.
+Tek bir HTML dosyasıdır, derleme adımı yoktur. Formüller [KaTeX](https://katex.org) ile çizilmiştir.
 
 ## Not
 
-Kişisel bir ders çalışma projesidir, hata içerebilir. Sorular bu defter için yazılmıştır, ders kitabından kopyalanmamıştır. Defter Claude yardımıyla hazırlanmıştır.
+Kişisel bir ders çalışma projesidir, hata içerebilir.
