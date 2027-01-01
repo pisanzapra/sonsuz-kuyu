@@ -25,7 +25,7 @@ textarea,input{width:100%;font-size:16px;border:1.5px solid var(--line);border-r
 header{background:var(--deep);color:#fff}.top{display:flex;align-items:center;gap:14px;padding:10px 20px}.top h1{font-size:20px;font-weight:700}.top h1 a{color:#fff;text-decoration:none}
 #mb{background:none;color:#fff;border:1.5px solid #ffffff80;min-height:44px;padding:6px 14px;font-size:16px}#mb[aria-expanded=true]{background:#fff;color:#143469}
 header nav{display:flex;background:var(--board);padding-inline:8px}header nav a{color:#fff;text-decoration:none;font-weight:600;padding:11px 14px;border-bottom:4px solid transparent}header nav a[aria-current=page]{background:var(--deep);border-color:#8fc0ff}
-@media(max-width:480px){header nav{padding:0}header nav a{flex:1 1 auto;text-align:center;padding:11px 4px;font-size:16px}}
+@media(max-width:480px){header nav{padding:0}header nav a{flex:1 1 auto;text-align:center;padding:11px 2px;font-size:15px}}
 #menu{background:var(--zone);padding:8px 20px 20px;display:none}#menu.on{display:block}#menu details{border-color:var(--line)}#menu summary{font-size:16px;padding:12px 0}#menu a{display:block;padding:9px 0 9px 14px;font-size:16px;line-height:1.35;text-decoration:none;border-left:3px solid var(--line)}#menu a:hover{text-decoration:underline}#menu a[aria-current]{border-color:var(--link);font-weight:700;color:var(--ink)}
 @media(min-width:1000px){.page{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start;min-height:80vh}#menu{display:block;align-self:stretch}#mb{display:none}.wrap{padding-inline:40px}}
 .cr{font-size:15px;color:var(--soft);margin:0 0 14px}.cr a{display:inline-block;padding:5px 0}.cr i{font-style:normal;margin:0 7px}
@@ -54,7 +54,7 @@ summary small{flex:none;margin-left:auto;color:var(--soft);font-size:15px;font-w
 </style>
 </head>
 <body>
-<header><div class="top"><button id="mb" aria-expanded="false" aria-controls="menu">Menü</button><h1><a href="#dersler">QM Hayatta Kalma Rehberi</a></h1></div><nav aria-label="Bölümler"><a href="#dersler">Dersler</a><a href="#sorular">Sorular</a><a href="#canavarlar">Canavarlar</a><a href="#notlarim">Notlarım</a></nav></header>
+<header><div class="top"><button id="mb" aria-expanded="false" aria-controls="menu">Menü</button><h1><a href="#dersler">QM Hayatta Kalma Rehberi</a></h1></div><nav aria-label="Bölümler"><a href="#dersler">Dersler</a><a href="#sorular">Sorular</a><a href="#canavarlar">Canavarlar</a><a href="#vizeler">Vizeler</a><a href="#notlarim">Notlarım</a></nav></header>
 <div class="page"><aside id="menu" aria-label="Konular"></aside><div><main class="wrap" id="v"></main>
 <footer class="wrap"><p id="stat" class="soft" role="status"></p></footer></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -252,7 +252,7 @@ c:[R`Bohr frekansı ne zaman 0 olur?`,R`İki enerji eşitse. O zaman hiçbir ort
 <h3>Seçim kuralı (selection rule)</h3><p><b>Hangi geçiş yasak?</b> $m'=m+q$ ve $|j-k|\le j'\le j+k$ sağlanmıyorsa matris elemanı 0.</p>`,
 tr:R`Tahtada SU(2) için $\det=-1$ yazılmış. SU(2) elemanlarının determinantı $+1$'dir; $-1$ olan Pauli matrisleridir.`,
 c:[R`$\mathrm{diag}(1,1,-1)$ SO(3) elemanı mı?`,R`Hayır. Ortogonal ama $\det=-1$: ayna, yani has olmayan.`]},
-{id:'kavram4',t:'Kavramlar: Chapter 4',s:'Simetri, parite ve çift kuyunun sözcükleri.',b:R`<p>Diğer listeler: <a href="#ders-kavram">Temel</a> · <a href="#ders-kavram1">Chapter 0-1</a> · <a href="#ders-kavram2">Chapter 2</a> · <a href="#ders-kavram3">Chapter 3</a> · <a href="#ders-kavram4">Chapter 4</a></p>
+{id:'kavram4',t:'Kavramlar: Chapter 4',s:'Simetri, parite, çift kuyu ve örgünün sözcükleri.',b:R`<p>Diğer listeler: <a href="#ders-kavram">Temel</a> · <a href="#ders-kavram1">Chapter 0-1</a> · <a href="#ders-kavram2">Chapter 2</a> · <a href="#ders-kavram3">Chapter 3</a> · <a href="#ders-kavram4">Chapter 4</a></p>
 <h3>Simetri (symmetry)</h3><p>Yaptığın değişikliği <b>sistemin fark etmemesi</b>: $T^\dagger HT=H$.</p>
 <h3>Korunan nicelik (constant of motion)</h3><p>Zaman geçse de <b>değişmeyen</b> değer. Koşulu $[G,H]=0$.</p>
 <h3>Sürekli ve kesikli simetri (continuous, discrete)</h3><p><b>Sürekli:</b> azıcık da yapılabilir (kaydırma, döndürme), üreteci vardır. <b>Kesikli:</b> ya hep ya hiç (ayna, örgü adımı).</p>
@@ -266,7 +266,14 @@ c:[R`$\mathrm{diag}(1,1,-1)$ SO(3) elemanı mı?`,R`Hayır. Ortogonal ama $\det=
 <h3>Zeeman etkisi</h3><p>Manyetik alan açınca $m$ seviyelerinin <b>ayrılması</b>. Alan yönleri eşit olmaktan çıkarır.</p>
 <h3>Spin-yörünge bağı ($V_{LS}\,\mathbf L\cdot\mathbf S$)</h3><p>Elektronun spininin kendi yörüngesini <b>hissetmesi</b>. $m_l$ ve $m_s$ artık iyi etiket değildir, $j$ ve $m$ iyidir.</p>
 <h3>Fermi seviyesi ve iletim bandı</h3><p>$T=0$'da elektronların doldurduğu <b>en üst basamak</b> Fermi seviyesidir. İletim bandı, elektronların örgüde serbestçe dolaştığı enerji aralığıdır.</p>
-<h3>Bloch teoremi</h3><p>Düzenli tekrar eden örgüde dalga, <b>düzlem dalga çarpı örgü deseni</b> olur: $\psi(x+a)=e^{ika}\psi(x)$. Kesikli öteleme simetrisinin sonucudur.</p>`,
+<h3>Bloch teoremi</h3><p>Düzenli tekrar eden örgüde dalga, <b>düzlem dalga çarpı örgü deseni</b> olur: $\psi(x+a)=e^{ika}\psi(x)$. Kesikli öteleme simetrisinin sonucudur.</p>
+<h3>Örgü sabiti (lattice constant, $a$)</h3><p>İki komşu atom arasındaki <b>uzaklık</b>. Desen her $a$'da tekrar eder.</p>
+<h3>Sıkı bağlanma (tight binding)</h3><p>Elektron atomuna <b>sıkı bağlı</b>, yalnızca en yakın komşuya sızıyor varsayımı.</p>
+<h3>Bant ve bant aralığı</h3><p><b>Bant:</b> elektronun alabileceği enerjilerin kesintisiz aralığı. <b>Aralık (gap):</b> iki bant arasındaki yasak bölge.</p>
+<h3>Brillouin bölgesi</h3><p>Birbirinden farklı bütün $k$ değerlerini içeren aralık: $-\frac\pi a$ ile $\frac\pi a$ arası.</p>
+<h3>Elektrik dipol momenti ($q\mathbf x$)</h3><p>Yükün <b>ne kadar yana kaydığı</b>. Belirli pariteli durumda sıfırdır.</p>
+<h3>Kendiliğinden simetri kırılması</h3><p>Kural simetrik, ama sistem seçeneklerden <b>birine</b> yerleşmiş.</p>
+<h3>Etkin kütle ($m^*$)</h3><p>Elektron kristalde sanki <b>başka bir kütlesi</b> varmış gibi davranır.</p>`,
 tr:R`Bu bölümde $t$ zıplama enerjisi, $\tau$ zamandır. $\pi$ de sayı değil, parite operatörüdür.`,
 c:[R`Kesikli simetrinin üreteci var mı?`,R`Yok. Azıcık yansıtma yapılamaz.`]},
 {id:'komutator',t:'Komütatör',s:'Komütatör "sıra önemli mi?" diye sorar. Sıfırsa önemli değil, sıfır değilse önemlidir.',b:R`
@@ -392,6 +399,59 @@ c:[R`$\langle3|x^2|0\rangle$ osilatörde neden sıfır?`,R`$x^2$ çift, $|3\rang
 <h3>Duvar yükselirse</h3><p>$t\to0$: iki seviye birleşir, geçiş çok yavaşlar. Sonsuz duvarda $|R\rangle$ ve $|L\rangle$ dejenere olur ve parçacık olduğu yerde kalır.</p>`,
 tr:R`Tahtada üç düzeltme: $H|L\rangle$ önündeki çarpan $\frac1{\sqrt2}$ değil $\frac12$; $t=\frac{E_A-E_S}2$ (artı çıkmalı); $2t=E_A-E_S$'dir. $E_0$ ortalama enerjidir, taban durum $E_0-t$'dir. Ayrıca $\pi|A\rangle=-|A\rangle$.`,
 c:[R`$E_S=1$, $E_A=3$ ise $E_0$ ve $t$?`,R`$E_0=2$, $t=1$. Kontrol: $E_0\mp t=1,3$ ✓`]},
+{id:'dipol',t:'Kalıcı elektrik dipol neden yok?',s:'Ayna simetrisi varsa parçacık iki tarafta eşit bulunur. Artı ve eksi taraf birbirini götürür.',b:R`
+<h3>Ne soruyoruz?</h3><p>Elektrik dipol $\mathbf d=q\mathbf x$, "yük hangi tarafa kaymış" demektir. Terazinin iki kefesi eşitse ibre ortada durur.</p>
+<h3>İspat (hocanın yolu)</h3><ol><li>$[H,\pi]=0$ ve $E_n$ dejenere değil. O hâlde $\pi|n\rangle=\varepsilon_n|n\rangle$, $\varepsilon_n=\pm1$.</li><li>Araya iki kez $\pi^\dagger\pi=1$ koy: $$\langle n|\mathbf d|n\rangle=\langle n|\pi^\dagger\,(\pi\,\mathbf d\,\pi^\dagger)\,\pi|n\rangle$$</li><li>$\pi\,\mathbf d\,\pi^\dagger=-\mathbf d$ ve $|\varepsilon_n|^2=1$: $$\langle\mathbf d\rangle=-\langle\mathbf d\rangle$$</li><li>Eksisine eşit tek sayı 0'dır: $\langle\mathbf d\rangle=0$.</li></ol>
+<h3>Çift kuyuda x matrisi</h3><p>Oda dilinde ($|L\rangle,|R\rangle$) $x$ köşegendir, çünkü yer bellidir:</p>$$x=\begin{pmatrix}-a&0\\0&a\end{pmatrix}=-a\,\sigma_z$$<p>Parite dilinde ($|S\rangle,|A\rangle$): $x|S\rangle=a|A\rangle$, $x|A\rangle=a|S\rangle$.</p>$$x=\begin{pmatrix}0&a\\a&0\end{pmatrix}=a\,\sigma_x$$<p>Köşegen sıfır: $\langle S|x|S\rangle=\langle A|x|A\rangle=0$. Dipol yok.</p>
+<h3>Alan açarsan simetri bozulur</h3>$$H=H_0-qE\,x$$<p>$x$ tek olduğundan $[H,\pi]\neq0$. Artık bir taraf daha rahattır, parçacık oraya kayar ve dipol oluşur. Bu <b>oluşturulmuş</b> dipoldür, alanı kapatınca kaybolur.</p>
+<h3>Kalıcı dipol için ne gerekir?</h3><p><b>Dejenerelik.</b> Çift ve tek durum aynı enerjideyse karışımları da iyi kettir. Sonsuz duvarda $|L\rangle$ ve $|R\rangle$ böyledir.</p>
+<h3>Manyetik dipol serbest</h3>$$\boldsymbol\mu_L=\frac q{2m}\mathbf L,\qquad\pi^\dagger\mathbf L\,\pi=+\mathbf L$$<p>$\mathbf L$ çifttir, eksi işareti çıkmaz. Parite manyetik momente engel olmaz.</p>
+<h3>Kendiliğinden simetri kırılması</h3><p>Duvar çok yükselince $H$ hâlâ simetriktir, ama parçacık bir tarafta <b>kalır</b>. Kural simetrik, durum değil. Kalemi ucunda dengele: her yöne düşebilir, ama birine düşer.</p>`,
+tr:R`Tahtada üç düzeltme. (1) $x|S\rangle=\frac{a|R\rangle-a|L\rangle}{\sqrt2}=+a|A\rangle$, eksi değil; matris de $+a\sigma_x$. (2) $\pi|S\rangle=|A\rangle$ yanlış: $\pi|S\rangle=|S\rangle$, $\pi|A\rangle=-|A\rangle$. Birbirine dönüşenler $|L\rangle$ ve $|R\rangle$. (3) Duvar sonsuza giderken $E_A-E_S$ büyümez, <b>sıfıra</b> gider.`,
+c:[R`Amonyağın dipolü tabloda var. Çelişki mi?`,R`Hayır. $E_S$ ile $E_A$ çok yakın. Küçük bir alan bile ikisini karıştırıp dipol oluşturur. Alan tam sıfırken gerçek taban durumda ortalama 0'dır.`]},
+
+{id:'orgu',t:'Örgü: adım adım tekrar eden dünya',s:'Aynı karolarla döşenmiş bir koridor. Tam bir karo ilerlersen hiçbir şey değişmemiş gibi görünür.',b:R`
+<h3>Örgü nedir?</h3>$$V(x+a)=V(x)$$<p>$a$ örgü sabiti: iki atom arası uzaklık. Potansiyel her $a$'da kendini tekrar eder.</p>
+<h3>Öteleme operatörü</h3>$$T(l)=e^{-ipl/\hbar},\qquad T(l)|x\rangle=|x+l\rangle$$<p>$T$ üniterdir: $T^\dagger=T^{-1}$. Geri dönmek, $-l$ kadar kaydırmaktır.</p>
+<h3>Konum kayar: ket ile ispat</h3><ol><li>$T|x\rangle=|x+l\rangle$</li><li>$x$ ölç: $(x+l)|x+l\rangle$</li><li>$T^\dagger$ ile geri getir: $(x+l)|x\rangle$</li></ol>$$T^\dagger x\,T=x+l$$
+<h3>Aynısı Baker-Hausdorff ile</h3>$$e^{ipl/\hbar}\,x\,e^{-ipl/\hbar}=x+\frac{il}\hbar[p,x]+\cdots$$<p>$[p,x]=-i\hbar$, ilk terim $\frac{il}\hbar(-i\hbar)=l$. Sonraki terimde $[p,-i\hbar]=0$: seri burada biter.</p>
+<h3>Momentum kaymaz</h3><p>$T$ yalnızca $p$'den yapılmış, $p$ de kendisiyle komüt eder: $T^\dagger pT=p$. Koridorda ilerlemek hızını değiştirmez.</p>
+<h3>H ne zaman değişmez?</h3>$$T^\dagger HT=\frac{p^2}{2m}+V(x+l)$$<ul><li>Rastgele $l$: $V(x+l)\neq V(x)$, $H$ değişir.</li><li>$l=a$: $V(x+a)=V(x)$, $H$ aynı kalır.</li></ul>$$[H,T(a)]=0$$<p>Bu <b>kesikli</b> simetridir: yalnızca $a,2a,3a\ldots$ adımları serbest.</p>
+<h3>Korunan ne?</h3><p>$[p,H]\neq0$, çünkü $V(x)$ var: momentum korunmaz. Korunan, $T(a)$'nın özdeğeri. $T$ hermitik olmadığından özdeğeri gerçel olmak zorunda değil: bir <b>faz</b>, $e^{-i\theta}$. Sonraki ders bununla başlıyor.</p>`,
+tr:R`Tahtada üç düzeltme. (1) "$T^{-1}=T$ üniter" değil, $T^{-1}=T^\dagger$. (2) $[p,H]=0$ yalnızca serbest parçacıkta doğru; örgüde yalnızca $[T(a),H]=0$. (3) $e^{-ipl/\hbar}=1-\frac i\hbar pl$ yalnızca küçük $l$ içindir. Bu konu Sakurai'de Chapter 4'tedir, tahtada 3.4 yazıyor.`,
+c:[R`$l=\frac a2$ için $[H,T(l)]=0$ olur mu?`,R`Genelde hayır. Yarım karo kayınca desenler üst üste gelmez.`]},
+
+{id:'tetaket',t:'|θ⟩ keti: bütün odalara yayılan dalga',s:'Sonsuz tane aynı oda var. Doğru durum "bir odada olmak" değil, hepsine sırayla dönen fazlarla yayılmaktır.',b:R`
+<h3>Önce duvarlar sonsuz</h3><p>$|n\rangle$: parçacık $n$. odada. Her oda aynı, her birinin enerjisi $E_0$:</p>$$H|n\rangle=E_0|n\rangle$$<p>Sonsuz tane oda, aynı enerji: <b>sonsuz katlı dejenere</b>.</p>
+<h3>Sorun: |n⟩ kaydırmanın iyi keti değil</h3>$$T(a)|n\rangle=|n+1\rangle$$<p>Başka bir ket çıktı. Ama $[H,T(a)]=0$ olduğundan ikisinin <b>ortak</b> iyi keti olmalı.</p>
+<h3>Çözüm: hepsini fazla topla</h3>$$|\theta\rangle=\sum_{n=-\infty}^{\infty}e^{in\theta}|n\rangle$$$$-\pi\le\theta\le\pi$$<p>Stadyumda Meksika dalgası gibi: herkes aynı hareketi yapar, ama her sıra bir öncekinden $\theta$ kadar geride.</p>
+<h3>İspat: T'nin iyi keti</h3><ol><li>Uygula: $$T(a)|\theta\rangle=\sum_ne^{in\theta}|n+1\rangle$$</li><li>Yeni sayaç: $n+1\to n$, yani eski $n$ yerine $n-1$ yaz: $$=\sum_ne^{i(n-1)\theta}|n\rangle$$</li><li>$e^{-i\theta}$ $n$'ye bağlı değil, dışarı al: $$T(a)|\theta\rangle=e^{-i\theta}|\theta\rangle$$</li></ol>
+<h3>H'nin de iyi keti</h3>$$H|\theta\rangle=\sum_ne^{in\theta}E_0|n\rangle=E_0|\theta\rangle$$<p>Duvar sonsuzken enerji $\theta$'ya bağlı değil: $\theta$ ne olursa olsun $E_0$.</p>
+<h3>θ neden −π ile π arasında?</h3><p>$\theta$ yerine $\theta+2\pi$ yazarsan $e^{2\pi in}=1$ gelir, ket aynı kalır. Saat gibi: 13.00 ile 1.00 aynı yeri gösterir.</p>`,
+tr:R`Tahtada $H|\theta\rangle=\sum e^{in}H|n\rangle=E_0|n\rangle$ yazılmış. Üste $e^{in\theta}$, en sona $E_0|\theta\rangle$ gelmeli.`,
+c:[R`$\theta=\pi$ için $e^{in\theta}$ odadan odaya nasıl gider?`,R`$+1,-1,+1,-1\ldots$ Komşular tam ters. $\theta=0$'da ise hepsi $+1$.`]},
+
+{id:'sikibag',t:'Sıkı bağlanma: tek seviye bir banda açılır',s:'Duvarı biraz alçalt, komşuya sızma başlar. Tek enerji E₀ yerine bir enerji aralığı oluşur.',b:R`
+<h3>Varsayım</h3><p>Duvarlar artık sonlu. Parçacık yalnızca <b>en yakın komşuya</b> sızabilir. (Hocanın $\Delta$'sı, çift kuyudaki $t$'nin aynısıdır.)</p>$$\langle n|H|n\rangle=E_0$$$$\langle n\pm1|H|n\rangle=-\Delta$$<p>Diğer bütün elemanlar 0.</p>
+<h3>|n⟩ artık iyi ket değil</h3>$$H|n\rangle=E_0|n\rangle-\Delta|n+1\rangle-\Delta|n-1\rangle$$
+<h3>|θ⟩ hâlâ iyi ket (hocanın ispatı)</h3><ol><li>$H$'yi toplamın içine sok: $$H|\theta\rangle=E_0|\theta\rangle$$$$-\Delta\sum_ne^{in\theta}\big(|n+1\rangle+|n-1\rangle\big)$$</li><li>Birincide $n\to n-1$: $e^{-i\theta}|\theta\rangle$. İkincide $n\to n+1$: $e^{+i\theta}|\theta\rangle$.</li><li>$e^{i\theta}+e^{-i\theta}=2\cos\theta$.</li></ol>$$H|\theta\rangle=(E_0-2\Delta\cos\theta)|\theta\rangle$$
+<h3>Bant</h3><table><tr><td>$\theta=0$</td><td>$E_0-2\Delta$ (en alt)</td></tr><tr><td>$\theta=\pm\frac\pi2$</td><td>$E_0$</td></tr><tr><td>$\theta=\pm\pi$</td><td>$E_0+2\Delta$ (en üst)</td></tr></table><p>Genişlik $4\Delta$. Komşuya sızmak kolaylaştıkça bant genişler.</p>
+<h3>Çift kuyunun büyümüş hâli</h3><p>2 kuyu: seviye 2'ye ayrılır. 3 kuyu: 3'e. Sonsuz kuyu: aradaki bütün değerler dolar, <b>bant</b> olur.</p>
+<h3>Magnonla aynı matematik</h3><p>Magnonda da eğiklik komşuya atlıyordu ve $\cos ka$ çıkmıştı. Atlayan şey farklı, hesap aynı.</p>`,
+tr:R`Tahtada son satır $E_0-2\cos\theta$; $\Delta$ unutulmuş. Doğrusu $E_0-2\Delta\cos\theta$. $\Delta$ olmazsa birimler de tutmaz.`,
+c:[R`$E_0=5$ eV, $\Delta=0{,}5$ eV. Bant hangi aralıkta?`,R`$5\mp1$: 4 eV ile 6 eV arası.`]},
+
+{id:'bloch',t:'Bloch teoremi ve bant yapısı',s:'Kristaldeki dalga = düz giden dalga × her atomda tekrar eden desen.',b:R`
+<h3>Teorem</h3>$$\psi_k(x)=e^{ikx}\,u_k(x)$$$$u_k(x+a)=u_k(x)$$<p>$e^{ikx}$ düzlem dalgadır. $u_k$ onun yüksekliğini her atomda aynı biçimde ayarlar. Duvar kâğıdı gibi: desen aynı, üstünden yavaş bir dalga geçiyor.</p>
+<h3>|θ⟩ ketinden nasıl çıkar?</h3><ol><li>$\langle x|T(a)|\theta\rangle$'yı iki yoldan yaz. $T(a)$ sola uygulanınca $\langle x-a|$ olur: $$\psi(x-a)=e^{-i\theta}\psi(x)$$</li><li>$\theta=ka$ de: $$\psi(x-a)=e^{-ika}\psi(x)$$</li><li>$u=e^{-ikx}\psi$ tanımla ve $x-a$ koy: $$u(x-a)=e^{-ikx}e^{ika}\,e^{-ika}\psi(x)$$$$=u(x)$$</li></ol><p>$u$ periyodik çıktı, teorem bu.</p>
+<h3>Hangisi periyodik?</h3><ul><li>$u_k(x)$: evet.</li><li>$|\psi_k(x)|^2=|u_k|^2$: evet. Elektron her atomda eşit olasılıkla bulunur.</li><li>$\psi_k(x)$: hayır. Her adımda $e^{ika}$ fazı alır.</li></ul>
+<h3>Enerji</h3><p>Sıkı bağlanmada $\theta=ka$ koy:</p>$$E(k)=E_0-2\Delta\cos ka$$
+<h3>Birinci Brillouin bölgesi</h3>$$-\frac\pi a\le k\le\frac\pi a$$<p>$k$'ya $\frac{2\pi}a$ eklemek aynı durumu verir. Bütün farklı $k$'lar bu aralıkta. $k=\frac{2\pi}\lambda$ olduğundan sınırda $\lambda=2a$: komşu atomlar tam ters.</p>
+<h3>Bantlardan malzemelere</h3><p>Pauli ilkesi: her $k$'ya iki elektron (spin ↑ ve ↓). Seviyeler alttan dolar.</p><table><tr><td>Metal</td><td>Bant yarım dolu. Elektron kolayca ilerler.</td></tr><tr><td>Yalıtkan</td><td>Bant tam dolu, sonraki bant çok yukarıda.</td></tr><tr><td>Yarı iletken</td><td>Tam dolu, ama aralık küçük. Isınınca bir kısmı atlar.</td></tr></table><p>Otopark gibi: tam dolu katta kimse kıpırdayamaz, yarı dolu katta trafik akar.</p>
+<h3>Dibe yakın: etkin kütle</h3><p>Küçük $k$'da $\cos ka\approx1-\frac{k^2a^2}2$:</p>$$E\approx E_0-2\Delta+\Delta a^2k^2$$<p>$\frac{\hbar^2k^2}{2m^*}$ ile karşılaştır: $m^*=\frac{\hbar^2}{2\Delta a^2}$. Sızma zorsa elektron "ağır" davranır.</p>`,
+tr:R`Tahtada düzlem dalga ile $u$ için "ikisi de aynı periyotlu" deniyor. $a$ ile tekrar eden yalnızca $u_k$'dir. Süper iletken de bant doluluğuyla açıklanmaz: orada elektronlar çiftler (Cooper çiftleri) hâlinde davranır.`,
+c:[R`$N$ atomlu bir bantta en çok kaç elektron vardır?`,R`$2N$: $N$ tane $k$, her birinde iki spin. Atom başına 1 elektron varsa bant yarı dolar: metal beklenir.`]},
+
 {id:'schwinger',t:'Schwinger modeli',s:'j ve m yerine iki tür boncuk say: yukarı boncuk n₊, aşağı boncuk n₋.',b:R`
 $$j=\frac{n_++n_-}2,\qquad m=\frac{n_+-n_-}2$$
 <p>$a^\dagger$ boncuk ekler, $a$ boncuk çıkarır: $a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle$, $a|n\rangle=\sqrt n|n-1\rangle$.</p>
@@ -715,6 +775,56 @@ const Q=[
 ['n12','ylm',2,0,'Benzer: Y₃³',R`$Y_3^3$ nedir?`,R`$c_l=\frac{(-1)^l}{2^ll!}\sqrt{\frac{(2l+1)!}{4\pi}}$`,[R`$c_3=-\frac1{48}\sqrt{\frac{5040}{4\pi}}=-\sqrt{\frac{35}{64\pi}}$`,R`$Y_3^3=-\sqrt{\frac{35}{64\pi}}\sin^3\theta\,e^{3i\phi}$`]],
 ['n13','ylm',2,1,'Yarım l neden olmaz?',R`$l=m=\frac12$'ye izin verilseydi $Y\propto\sqrt{\sin\theta}\,e^{i\phi/2}$ olurdu. $L_-Y$'yi hesapla ve iki sorunu göster.`,R`$L_-=\hbar e^{-i\phi}(-\partial_\theta+i\cot\theta\,\partial_\phi)$`,[R`$-\partial_\theta\sqrt{\sin\theta}=-\frac{\cos\theta}{2\sqrt{\sin\theta}}$`,R`$i\cot\theta\cdot\frac i2\sqrt{\sin\theta}=-\frac{\cos\theta}{2\sqrt{\sin\theta}}$`,R`$L_-Y\propto-\hbar e^{-i\phi/2}\frac{\cos\theta}{\sqrt{\sin\theta}}$: kutuplarda sonsuz.`,R`Ayrıca $\phi\to\phi+2\pi$ iken $\psi\to-\psi$: tek değerli değil.`]],
 ['n14','ylm',1,0,'Benzer: eksi m',R`$Y_1^1=-\sqrt{\frac3{8\pi}}\sin\theta\,e^{i\phi}$. $Y_1^{-1}$ nedir?`,R`$Y_l^{-m}=(-1)^m[Y_l^m]^*$`,[R`$(-1)\cdot\left(-\sqrt{\frac3{8\pi}}\sin\theta\,e^{-i\phi}\right)$`,R`$=\sqrt{\frac3{8\pi}}\sin\theta\,e^{-i\phi}$`]],
+['o1','dipol',2,1,'Kalıcı elektrik dipol yoktur',R`$[H,\pi]=0$ ve $E_n$ dejenere değil. $\langle n|\mathbf d|n\rangle=0$ olduğunu göster ($\mathbf d=q\mathbf x$).`,R`Araya $\pi^\dagger\pi=1$ koy.`,[]],
+['o2','dipol',2,1,'Çift kuyuda x matrisi',R`$x|L\rangle=-a|L\rangle$, $x|R\rangle=a|R\rangle$. $x$ matrisini önce $|L\rangle,|R\rangle$, sonra $|S\rangle,|A\rangle$ tabanında yaz. $\{x,\pi\}=0$ olduğunu göster.`,R`Parite $|L\rangle$ ile $|R\rangle$'yi takas eder: oda dilinde $\pi=\sigma_x$.`,[]],
+['o3','ciftkuyu',2,1,'Sağdan başlayan parçacık: ψ(t)',R`$t=0$'da parçacık $|R\rangle$ durumunda. $\psi(t)$'yi ve ilk kez tamamen solda olduğu anı bul.`,R`$|R\rangle=\frac1{\sqrt2}(|S\rangle+|A\rangle)$`,[]],
+['o4','orgu',2,1,'T†xT = x + l, iki yoldan',R`$T(l)=e^{-ipl/\hbar}$ için $T^\dagger xT=x+l$ olduğunu önce ketlerle, sonra Baker-Hausdorff ile göster.`,R`$[p,x]=-i\hbar$`,[]],
+['o5','orgu',2,1,'[H, T(a)] = 0',R`$H=\frac{p^2}{2m}+V(x)$ ve $V(x+a)=V(x)$. $[H,T(a)]=0$ olduğunu göster. Rastgele $l$ için neden olmaz?`,R`$T^\dagger HT$'yi hesapla.`,[]],
+['o6','tetaket',2,1,'|θ⟩, ötelemenin iyi ketidir',R`$|\theta\rangle=\sum_ne^{in\theta}|n\rangle$ ve $T(a)|n\rangle=|n+1\rangle$. $T(a)|\theta\rangle$ nedir?`,R`Sayacı bir kaydır.`,[]],
+['o7','sikibag',2,1,'Bant enerjisini türet',R`$H|n\rangle=E_0|n\rangle-\Delta|n+1\rangle-\Delta|n-1\rangle$. $|\theta\rangle$'nın enerjisini bul. Bandın en altı ve en üstü nerede?`,R`İki toplamda sayacı ters yönlere kaydır.`,[]],
+['o8','bloch',2,0,'Benzer: hangisi periyodik?',R`$\psi_k(x)=e^{ikx}u_k(x)$, $u_k(x+a)=u_k(x)$. $\psi_k(x+a)$ ve $|\psi_k(x+a)|^2$ nedir?`,R`$e^{ik(x+a)}=e^{ikx}e^{ika}$`,[R`$\psi_k(x+a)=e^{ik(x+a)}u_k(x+a)=e^{ika}\,e^{ikx}u_k(x)$`,R`$=e^{ika}\psi_k(x)$: yalnızca faz eklenir.`,R`Fazın büyüklüğü 1: $|\psi_k(x+a)|^2=|\psi_k(x)|^2$. Olasılık periyodiktir.`]],
+['o9','sikibag',1,0,'Benzer: sayılarla bant',R`Bir bandın en altı 2 eV, en üstü 6 eV. $E_0$ ve $\Delta$ nedir? $ka=\frac\pi3$ için enerji?`,R`Alt $E_0-2\Delta$, üst $E_0+2\Delta$.`,[R`Ortası: $E_0=4$ eV.`,R`Genişlik $4\Delta=4$ eV: $\Delta=1$ eV.`,R`$E=4-2\cos60^\circ=4-1=3$ eV.`]],
+['o10','orgu',1,0,'Benzer: hangi kaydırmalar serbest?',R`$V(x)=V_0\cos\frac{2\pi x}b$. $H$ hangi $l$ kaydırmalarında değişmez? Momentum korunur mu?`,R`Kosinüs ne zaman tekrar eder?`,[R`$\cos\frac{2\pi(x+l)}b=\cos\frac{2\pi x}b$ için $\frac{2\pi l}b=2\pi n$.`,R`$l=nb$: örgü sabiti $a=b$.`,R`$[p,H]=-i\hbar V'(x)\neq0$: momentum korunmaz.`]],
+/* yazılı final provaları: z<deneme><soru> */
+['z11','matris3',3,0,'Üç odalı sistem',R`Bir parçacık üç odadan birinde olabilir. $|1\rangle,|2\rangle,|3\rangle$ tabanında $$H=\varepsilon\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$$ $t=0$'da birinci odada.<br><b>a)</b> Enerjileri ve özketleri bul. (10)<br><b>b)</b> Enerji ölçülürse hangi değer hangi olasılıkla çıkar? (5)<br><b>c)</b> $t$ anında üçüncü odada bulunma olasılığı nedir? (10)`,R`$\det(H-\lambda)=0$. c için durumu özketlerle yaz ve fazları ekle.`,[]],
+['z12','osilturet',2,0,'İki basamaklı osilatör',R`Harmonik osilatör $t=0$'da $\frac1{\sqrt2}(|1\rangle+|2\rangle)$ durumunda.<br><b>a)</b> $\langle H\rangle$ nedir? (5)<br><b>b)</b> $\langle x\rangle(t)$'yi bul. (12)<br><b>c)</b> $\langle p\rangle(t)$'yi bul. (5)<br><b>d)</b> Durumun belirli paritesi var mı? (3)`,R`$x$ yalnızca komşu basamakları bağlar.`,[]],
+['z13','yogunluk',2,0,'Karışık spin demeti',R`Bir demetin $\frac34$'ü $|+\rangle$, $\frac14$'ü $|S_x;+\rangle$ durumunda.<br><b>a)</b> $\rho$'yu yaz. (8)<br><b>b)</b> Saf mı, karışık mı? (7)<br><b>c)</b> $\langle S_x\rangle,\langle S_y\rangle,\langle S_z\rangle$ nedir? (10)`,R`$\rho=\sum_iw_i|\alpha_i\rangle\langle\alpha_i|$`,[]],
+['z14','sikibag',3,0,'Dört atomlu halka',R`Dört özdeş atom bir halkada. $H|n\rangle=E_0|n\rangle-\Delta|n+1\rangle-\Delta|n-1\rangle$ ve $|n+4\rangle=|n\rangle$.<br><b>a)</b> $|\theta\rangle=\frac12\sum_{n=1}^4e^{in\theta}|n\rangle$ ketinin enerjisini türet. (10)<br><b>b)</b> Hangi $\theta$'lar mümkün? (7)<br><b>c)</b> Enerjileri ve dejenerelikleri yaz. (8)`,R`Halka kapandığı için $e^{4i\theta}=1$.`,[]],
+['z21','presesyon',2,0,'Eğik başlayan spin',R`$H=\omega S_z$. $t=0$'da spin, xz düzleminde z ile $\beta$ açısı yapan yönü gösteriyor.<br><b>a)</b> $|\alpha,t\rangle$'yi yaz. (7)<br><b>b)</b> $\langle S_x\rangle,\langle S_y\rangle,\langle S_z\rangle$ nedir? (12)<br><b>c)</b> $S_x=+\frac\hbar2$ bulma olasılığı nedir? (6)`,R`Başlangıç: $\cos\frac\beta2|+\rangle+\sin\frac\beta2|-\rangle$`,[]],
+['z22','dmatris',3,0,'j = 1 için J_x',R`$j=1$.<br><b>a)</b> $J_x$ matrisini merdiven katsayılarından kur. (8)<br><b>b)</b> Özdeğerlerini bul. (7)<br><b>c)</b> $|1,1\rangle$ durumunda $J_x$ ölçülürse sonuçlar ve olasılıkları nedir? $\langle J_x^2\rangle$? (10)`,R`$J_x=\frac12(J_++J_-)$`,[]],
+['z23','dipol',2,0,'Hesap yapmadan sıfır bul',R`Hidrojen durumları $|nlm\rangle$. Spini yok say.<br><b>a)</b> Hangileri sıfır, neden? $\langle100|z|200\rangle$, $\langle100|z|210\rangle$, $\langle210|z|210\rangle$, $\langle100|z|211\rangle$ (16)<br><b>b)</b> $\frac1{\sqrt2}(|200\rangle+|210\rangle)$ durumunda $\langle z\rangle\neq0$ olabilir. Bu, "kalıcı dipol yoktur" teoremiyle çelişir mi? (9)`,R`Parite $(-1)^l$. Ayrıca $[L_z,z]=0$.`,[]],
+['z24','heisenberg',2,0,'Kuantum serbest düşüş',R`$H=\frac{p^2}{2m}+mgx$.<br><b>a)</b> Heisenberg denklemlerinden $p(t)$ ve $x(t)$'yi bul. (12)<br><b>b)</b> $[x(t),x(0)]$ nedir? (6)<br><b>c)</b> $\Delta x(t)$ için alt sınırı yaz. $g$ bu sınırı değiştirir mi? (7)`,R`$[p,x]=-i\hbar$, $[x,p^2]=2i\hbar p$`,[]],
+['z31','lagrange',2,0,'Dönen çemberdeki boncuk',R`$R$ yarıçaplı düşey çember, düşey çapı etrafında sabit $\omega$ ile dönüyor. $m$ kütleli boncuk çemberde sürtünmesiz kayıyor. $\theta$ en alttan ölçülüyor.<br><b>a)</b> $L$ ve $H$'yi yaz. (12)<br><b>b)</b> $H$ korunur mu? Enerjiye eşit mi? (6)<br><b>c)</b> Boncuk hangi $\theta$'da dengede kalır? (7)`,R`Hız iki parça: $R\dot\theta$ ve $R\sin\theta\,\omega$.`,[]],
+['z32','toplama',3,0,'Birbirini hisseden iki spin',R`İki spin 1/2: $H=A\,\mathbf S_1\cdot\mathbf S_2$, $A>0$.<br><b>a)</b> Enerjileri ve dejenerelikleri bul. (10)<br><b>b)</b> $t=0$'da durum $|{+-}\rangle$. $t$ anında $|{-+}\rangle$ bulma olasılığı? (15)`,R`$\mathbf S_1\cdot\mathbf S_2=\frac12(S^2-S_1^2-S_2^2)$`,[]],
+['z33','dipol',3,0,'Elektrik alanında çift kuyu',R`$H=H_0-qEx$. $|R\rangle,|L\rangle$ tabanında $x=\pm a$, zıplama terimi $t$. $\varepsilon=qEa$.<br><b>a)</b> $H$ matrisini yaz, enerjileri bul. (8)<br><b>b)</b> Taban durumda $\langle x\rangle$ nedir? (10)<br><b>c)</b> $E\to0$ ve çok büyük $E$ için yorumla. (7)`,R`$E_g$ bilindiğinde $\langle x\rangle=-\frac{\partial E_g}{\partial(qE)}$.`,[]],
+['z34','ylm',2,0,'Dalganın içindeki açısal momentum',R`$\psi(\mathbf x)=N\,(x+iy+z)\,f(r)$.<br><b>a)</b> $L^2$ ölçülürse ne çıkar? (6)<br><b>b)</b> $L_z$ sonuçları ve olasılıkları? $\langle L_z\rangle$? (12)<br><b>c)</b> Paritesi ve $\langle z\rangle$ nedir? (7)`,R`$x+iy=r\sin\theta\,e^{i\phi}$, $z=r\cos\theta$`,[]],
+/* hocanın sınav tarzı: u = 2. vize, z4 = aynı tarzda final */
+['u1','heisenberg',2,0,'[x·p, H] hesabı',R`Üç boyutta $H=\frac{\mathbf p^2}{2m}+V(\mathbf x)$. $[\mathbf x\cdot\mathbf p,\,H]$ nedir?`,R`$[AB,C]=A[B,C]+[A,C]B$`,[]],
+['u2','matris3',2,0,'Takas matrisi',R`$A|a_i\rangle=a_i|a_i\rangle$, $A|a_j\rangle=a_j|a_j\rangle$ ve $a_i\neq a_j$. $$H=f\,\big(|a_i\rangle\langle a_j|+|a_j\rangle\langle a_i|\big)$$ $H$'nin matrisi hakkında ne söylersin? $A$ hangi operatör olabilir?`,R`Her elemanı tek tek bul: $\langle a_i|H|a_j\rangle$`,[]],
+['u3','presesyon',2,0,'Eğik spin manyetik alanda',R`$\mathbf B=B_0\hat z$. Başlangıçta spin, xz düzleminde z ile $\beta$ açısı yapan $\hat n$ yönünde $+\frac\hbar2$ özdurumunda.<br><b>a)</b> $|\alpha,t\rangle$ nedir?<br><b>b)</b> $S_x=\frac\hbar2$ bulma olasılığı nedir?`,R`Önce $|+\rangle$'yı y etrafında $\beta$ döndür, sonra enerji fazlarını ekle.`,[]],
+['u4','evrim',2,0,'Korelasyon genliği',R`$[H,A]=0$ ve $A|a_i\rangle=a_i|a_i\rangle$. Başlangıç durumu $|a_i\rangle$.<br><b>a)</b> $|\alpha,t\rangle$'yi yaz.<br><b>b)</b> Korelasyon genliği $C(t)=\langle\alpha,0|\alpha,t\rangle$ nasıl davranır?<br><b>c)</b> $A$'ya şimdi ne ad verilir?`,R`$[H,A]=0$ olduğu için $|a_i\rangle$ aynı zamanda enerji ketidir.`,[]],
+['u5','heisenberg',1,0,'İki resmi tanımla',R`Schrödinger resmi ile Heisenberg resmi arasındaki fark nedir?`,R`Hangisinde ket, hangisinde operatör hareket eder?`,[]],
+['u6','osilturet',2,0,'N = a†a hakkında her şey',R`<b>a)</b> $N=a^\dagger a$ ne operatörüdür?<br><b>b)</b> Hermitik midir?<br><b>c)</b> $a=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{ip}{m\omega}\right)$ ise $H$'yi $N$ ile yaz.<br><b>d)</b> $N$ hareket sabiti midir?`,R`b için $(AB)^\dagger=B^\dagger A^\dagger$`,[]],
+['u7','spin',1,0,'Kendi sorunu yaz ve çöz',R`Hoca: "Kendi seçtiğin bir soruyu yaz ve cevapla." Sınavdan <b>önce</b> ezberleyip gideceğin 25 puan burada.`,R`Kısa, sayılı ve her adımını bildiğin bir soru seç.`,[]],
+['z41','yorunge',2,0,'L_z korunur mu?',R`$H=\frac{\mathbf p^2}{2m}+V(r)$, $V$ yalnızca $r$'ye bağlı. $[L_z,x]$, $[L_z,y]$ ve $[L_z,H]$ nedir? $L_z$ korunur mu?`,R`$L_z=xp_y-yp_x$`,[]],
+['z42','ciftkuyu',2,0,'İki oda arasında takas',R`$$H=-f\,\big(|L\rangle\langle R|+|R\rangle\langle L|\big),\quad f>0$$ Matrisi, enerjileri ve iyi ketleri nedir? $H$ hangi simetri operatörüyle orantılıdır?`,R`Parite $|L\rangle$ ile $|R\rangle$'yi takas eder.`,[]],
+['z43','yogunluk',2,0,'Bu demet saf mı?',R`$$\rho=\frac12\begin{pmatrix}1&p\\p&1\end{pmatrix},\quad0\le p\le1$$ Hangi $p$ için saftır? $\langle S_x\rangle$ ve $\langle S_z\rangle$ nedir? $p=0$ ne anlatır?`,R`Saflık testi: $\mathrm{Tr}\rho^2=1$`,[]],
+['z44','dipol',2,0,'Dipol hakkında ne söylersin?',R`$[H,\pi]=0$. Dejenere olmayan $|n\rangle$ durumunda $\langle q\mathbf x\rangle$ hakkında ne söylersin? Seviye dejenere olsaydı ne değişirdi?`,R`Araya $\pi^\dagger\pi=1$ koy.`,[]],
+['z45','simetri',1,0,'Sürekli ve kesikli simetriyi tanımla',R`İkisinin farkı nedir? Birer örnek ver ve neyin korunduğunu yaz.`,R`"Azıcık" yapılabiliyor mu?`,[]],
+['z46','merdiven',2,0,'J₊ hakkında her şey',R`<b>a)</b> $J_+$ ne yapar?<br><b>b)</b> Hermitik midir?<br><b>c)</b> $J_-J_+$'yı $J^2$ ve $J_z$ ile yaz.<br><b>d)</b> $H=\omega J_z$ ise $J_+$ hareket sabiti midir?`,R`$[J_z,J_+]=\hbar J_+$`,[]],
+['z47','sikibag',2,0,'Kendi sorun: Bloch bandı',R`Kendi seçtiğin soruyu yaz ve çöz. (Örnek seçim: "En yakın komşuya $-\Delta$ ile zıplayan parçacığın $|\theta\rangle$ durumundaki enerjisini bulun.")`,R`Chapter 4'ten ya da "Kendi sorularım"dan birini seç.`,[]],
+/* i = 1. vize, j = 3. vize */
+['i1','operator',1,0,'S_x operatörünü S_z ketleriyle yaz',R`$$|\pm\rangle_x=\frac1{\sqrt2}\big(|+\rangle\pm|-\rangle\big)$$ verilmiş. $S_x$'i $S_z$'nin özketleri $|+\rangle,|-\rangle$ cinsinden yaz. Ardından $|+\rangle$ durumunda $\langle S_x\rangle$'i bul.`,R`Her operatör: $\sum$ özdeğer × $|\text{özket}\rangle\langle\text{özket}|$`,[]],
+['i2','uyumlu',1,0,'Ortak özket varsa [A, B] = 0',R`$|a,b\rangle$, $A$ ve $B$'nin ortak özketi ve bunlar tam bir küme oluşturuyor. $[A,B]=0$ olduğunu ispatla.`,R`$AB$ ve $BA$'yı ayrı ayrı uygula.`,[]],
+['i3','komutator',2,0,'[x, F(p)] ve [p, G(x)]',R`$[x,F(p)]$ ve $[p,G(x)]$ nedir? Göster.`,R`Birinciyi önce $F=p^n$ için dene. İkinciyi bir $\psi(x)$'e uygula.`,[]],
+['i4','hermit',2,0,'Hermitik operatör: gerçel özdeğer, dik özket',R`Hermitik bir operatörün özdeğerlerinin gerçel, farklı özdeğerlere ait özketlerinin dik olduğunu ispatla.`,R`$\langle a''|A|a'\rangle$'yi iki yoldan hesapla.`,[]],
+['i5','oteleme',1,0,'T†(dx) = T(−dx)',R`Sonsuz küçük öteleme operatörü için $T^\dagger(dx)=T(-dx)$ olduğunu ispatla.`,R`$T(dx)=1-\frac i\hbar p\,dx$ ve $p^\dagger=p$`,[]],
+['j1','parite',2,0,'Hangi çiftler komüt eder?',R`$T(\mathbf d)$: öteleme, $D_n(\phi)$: dönme, $\pi$: parite. Nedenleriyle yaz:<br><b>a)</b> $T(\mathbf d)$ ve $T(\mathbf d')$<br><b>b)</b> $D_n(\phi)$ ve $D_n(\phi')$<br><b>c)</b> $T(\mathbf d)$ ve $\pi$<br><b>d)</b> $D_n(\phi)$ ve $\pi$`,R`Üreteçlere bak: $\mathbf p$ tek, $\mathbf J$ çift.`,[]],
+['j2','parite',3,0,'Antikomüt eden iki operatör',R`$A$ ve $B$ hermitik, $AB+BA=0$. $\psi$ ikisinin ortak özketi.<br><b>a)</b> Özdeğerler hakkında ne söylersin?<br><b>b)</b> Bunu $\pi$ ile $x$ (ya da $p$) için yorumla.<br><b>c)</b> b'deki sorunu gidermek için durumu nasıl yeniden kurarsın?`,R`$\psi=|a,b\rangle$ yaz ve $AB+BA$'yı uygula.`,[]],
+['j3','merdiven',2,0,'J² = J_z² + J₊J₋ − ħJ_z',R`$J_\pm=J_x\pm iJ_y$ kullanarak $J^2=J_z^2+J_+J_--\hbar J_z$ olduğunu ispatla.`,R`Doğrudan $J_+J_-$ çarpımını aç. $[J^2,J_z]$'ye hiç gerek yok.`,[]],
+['j4','simetri',2,0,'[A, H] = 0 sana ne anlatır?',R`$[A,H]=0$ ve $H$'nin özdurumları dejenere değil. Bu eşitlikten çıkan sonuçları tek tek yaz ve açıkla.`,R`En az beş cümle hedefle: sıra, ortak ket, matris, ölçüm, zaman.`,[]],
+['j5','toplama',2,0,'Singlet durumda S₁z = +ħ/2 olasılığı',R`İki spin 1/2 singlet durumda. Bağlı ve bağsız tabandaki bütün durumları yaz. $S_{1z}=+\frac\hbar2$ bulma olasılığı nedir?`,R`Yalnızca birinci spin soruluyor. İkincinin iki sonucunu topla.`,[]],
+['j6','spin',1,0,'Kendi sorun',R`Kendi sorunu yaz ve çöz.`,R`60° döndürülen spin.`,[]],
 ['p1','spin',1,0,'60° döndürülen spin',R`$|+\rangle$ durumundaki bir spin 1/2 parçacık, y ekseni etrafında $\beta=60^\circ$ döndürülüyor.<br><b>a)</b> Yeni durumu bulun.<br><b>b)</b> $S_z$ ölçülürse $+\frac\hbar2$ ve $-\frac\hbar2$ olasılıkları nedir?<br><b>c)</b> $\langle S_z\rangle$ ve $\langle S_x\rangle$ değerlerini bulun, yorumlayın.`,R`$D_y(\beta)=\cos\frac\beta2-i\sigma_y\sin\frac\beta2$ ve $\sigma_y|+\rangle=i|-\rangle$.`,[R`<b>a)</b> $\sigma_y^2=1$ olduğundan üstel seri ikiye ayrılır: $D_y(\beta)=\cos\frac\beta2-i\sigma_y\sin\frac\beta2$`,R`$-i\sigma_y|+\rangle=|-\rangle$, o hâlde $|\alpha\rangle=\cos30^\circ|+\rangle+\sin30^\circ|-\rangle=\frac{\sqrt3}2|+\rangle+\frac12|-\rangle$`,R`<b>b)</b> $P(+)=\frac34$, $P(-)=\frac14$. Toplam 1 ✓`,R`<b>c)</b> $\langle S_z\rangle=\frac\hbar2\left(\frac34-\frac14\right)=\frac\hbar4$`,R`$\langle S_x\rangle=\frac\hbar2\cdot2\cdot\frac{\sqrt3}2\cdot\frac12=\frac{\sqrt3}4\hbar$`,R`<b>Yorum:</b> Bunlar $\frac\hbar2\cos60^\circ$ ve $\frac\hbar2\sin60^\circ$. Ortalama ok z'den x'e doğru tam 60° döndü; kette ise açının yarısı görünür.`,R`<b>Hoca sorarsa:</b> Neden $\beta/2$? Çünkü $S_y=\frac\hbar2\sigma_y$. 360° dönünce? Ket $-|+\rangle$ olur, olasılıklar değişmez. Neden y ekseni? z etrafında $|+\rangle$ yalnızca faz alırdı.`]]
 ];
 
@@ -1051,7 +1161,297 @@ R`<b>2. sorun: kutuplar.</b> $L_-$ ile bir basamak in: $$L_-=\hbar e^{-i\phi}\le
 R`$\theta$ türevi: $$-\partial_\theta\sqrt{\sin\theta}=-\frac{\cos\theta}{2\sqrt{\sin\theta}}$$`,
 R`$\phi$ türevi $\frac i2$ getirir, $i\cdot\frac i2=-\frac12$: $$-\frac12\cot\theta\sqrt{\sin\theta}=-\frac{\cos\theta}{2\sqrt{\sin\theta}}$$`,
 R`İkisi aynı, topla: $$L_-Y\propto-\hbar\,e^{-i\phi/2}\frac{\cos\theta}{\sqrt{\sin\theta}}$$`,
-R`$\theta=0$ ve $\pi$'de $\sin\theta=0$: sonsuz.`],R`Yörüngede $l$ ve $m$ tam sayı olmalı. Spin, konum fonksiyonu olmadığı için yarım olabilir.`]
+R`$\theta=0$ ve $\pi$'de $\sin\theta=0$: sonsuz.`],R`Yörüngede $l$ ve $m$ tam sayı olmalı. Spin, konum fonksiyonu olmadığı için yarım olabilir.`],
+o1:[R`Ayna simetrisi varsa dipolün kendisinin eksisine eşit olduğunu göstereceğiz.`,[
+R`Dejenerelik yok ve $[H,\pi]=0$: $$\pi|n\rangle=\varepsilon_n|n\rangle,\quad\varepsilon_n=\pm1$$`,
+R`Araya $\pi^\dagger\pi=1$ koy. Bir şeyi değiştirmez: $$\langle n|\mathbf d|n\rangle=\langle n|\pi^\dagger\pi\,\mathbf d\,\pi^\dagger\pi|n\rangle$$`,
+R`Uçlardakiler ketlere etki eder: $\pi|n\rangle=\varepsilon_n|n\rangle$ ve $\langle n|\pi^\dagger=\varepsilon_n^*\langle n|$.`,
+R`Ortadaki, dipolün aynadaki hâli. Konum tek olduğundan: $$\pi\,\mathbf d\,\pi^\dagger=-\mathbf d$$`,
+R`Birleştir: $$\langle\mathbf d\rangle=|\varepsilon_n|^2\cdot(-\langle\mathbf d\rangle)=-\langle\mathbf d\rangle$$`,
+R`$2\langle\mathbf d\rangle=0$.`],R`$\langle n|\mathbf d|n\rangle=0$. İki şart var: $[H,\pi]=0$ <b>ve</b> dejenerelik olmaması.`],
+o2:[R`$x$'in her tabanda ketlere ne yaptığını bulup sütunlara yazacağız.`,[
+R`<b>Oda dili</b> (sıra $|L\rangle,|R\rangle$): özdeğerler verilmiş, köşegene yaz: $$x=\begin{pmatrix}-a&0\\0&a\end{pmatrix}=-a\sigma_z$$`,
+R`<b>Parite dili.</b> $|S\rangle$'ye uygula: $$x|S\rangle=\frac{-a|L\rangle+a|R\rangle}{\sqrt2}$$`,
+R`$a$ parantezine al. İçerisi tam $|A\rangle=\frac{|R\rangle-|L\rangle}{\sqrt2}$: $$x|S\rangle=+a|A\rangle$$`,
+R`Aynı yolla: $$x|A\rangle=\frac{a|R\rangle+a|L\rangle}{\sqrt2}=a|S\rangle$$`,
+R`Sütunlara yaz (sıra $|S\rangle,|A\rangle$): $$x=\begin{pmatrix}0&a\\a&0\end{pmatrix}=a\sigma_x$$`,
+R`Parite oda dilinde $\pi=\sigma_x$ (takas). $$\{x,\pi\}=-a\{\sigma_z,\sigma_x\}=0$$Farklı iki Pauli matrisi hep antikomüt eder.`],R`Oda dilinde $-a\sigma_z$, parite dilinde $+a\sigma_x$. Köşegen sıfır: $\langle S|x|S\rangle=\langle A|x|A\rangle=0$. (Tahtadaki $-a\sigma_x$'in işareti ters.)`],
+o3:[R`$|R\rangle$'yi enerji ketleriyle yaz, her birine kendi fazını ver.`,[
+R`$|R\rangle=\frac1{\sqrt2}(|S\rangle+|A\rangle)$. Zaman evrimi: $$\psi(t)=\frac1{\sqrt2}\left(e^{-iE_St/\hbar}|S\rangle+e^{-iE_At/\hbar}|A\rangle\right)$$`,
+R`Ortak fazı dışarı al, $\omega=\frac{E_A-E_S}\hbar$: $$\psi(t)=\frac{e^{-iE_St/\hbar}}{\sqrt2}\left(|S\rangle+e^{-i\omega t}|A\rangle\right)$$`,
+R`Dıştaki faz ölçülmez. Önemli olan $e^{-i\omega t}$, yani göreli faz.`,
+R`$|L\rangle=\frac1{\sqrt2}(|S\rangle-|A\rangle)$. Tamamen solda olmak için $e^{-i\omega t}=-1$ gerekir: $\omega t=\pi$. $$t_{R\to L}=\frac\pi\omega=\frac{\pi\hbar}{E_A-E_S}$$`,
+R`Geri dönmesi iki katı: $T=\frac{2\pi}\omega$.`,
+R`<b>Amonyak:</b> frekansı yaklaşık 24 GHz. $T=\frac1f\approx4\times10^{-11}$ s, yarısı $2\times10^{-11}$ s.`],R`$t_{R\to L}=\frac{\pi\hbar}{E_A-E_S}$. (Tahtada $\omega=24$ GHz ve $\omega=\frac1T$ yazıyor; 24 GHz, $f=\frac\omega{2\pi}$'dir ve $\omega=\frac{2\pi}T$.)`],
+o4:[R`Aynı sonucu iki dilde bulacağız: ketlerle ve komütatörlerle.`,[
+R`<b>Ketlerle.</b> Kaydır: $T|x\rangle=|x+l\rangle$.`,
+R`Ölç: $xT|x\rangle=(x+l)|x+l\rangle$.`,
+R`Geri getir. $x+l$ burada sayı, dışarı çıkar: $$T^\dagger xT|x\rangle=(x+l)\,T^\dagger|x+l\rangle=(x+l)|x\rangle$$`,
+R`Her $|x\rangle$ için doğru, o hâlde $T^\dagger xT=x+l$.`,
+R`<b>Baker-Hausdorff.</b> $G=\frac{il}\hbar p$: $$e^Gxe^{-G}=x+[G,x]+\frac12[G,[G,x]]+\cdots$$`,
+R`Birinci: $[G,x]=\frac{il}\hbar[p,x]=\frac{il}\hbar(-i\hbar)=l$.`,
+R`İkinci: $[G,l]=0$, çünkü $l$ bir sayı. Sonraki terimler de 0.`],R`$T^\dagger xT=x+l$. Seri bir terimde bittiği için sonuç yaklaşık değil, tam.`],
+o5:[R`$H$'yi kaydırıp değişip değişmediğine bakacağız.`,[
+R`İki parçaya ayır: $$T^\dagger HT=\frac1{2m}T^\dagger p^2T+T^\dagger V(x)T$$`,
+R`<b>Kinetik:</b> $T$ yalnızca $p$'den yapılmış, $[p,T]=0$: $$T^\dagger p^2T=T^\dagger T\,p^2=p^2$$`,
+R`<b>Potansiyel:</b> $T^\dagger xT=x+l$. $V$'nin içindeki her $x$ böyle kayar: $$T^\dagger V(x)T=V(x+l)$$`,
+R`$l=a$ seç. $V(x+a)=V(x)$: $$T^\dagger(a)HT(a)=H$$`,
+R`Soldan $T$ ile çarp, $TT^\dagger=1$: $HT=TH$.`,
+R`Rastgele $l$ için $V(x+l)\neq V(x)$, dördüncü adım çalışmaz.`],R`$[H,T(a)]=0$. Bloch teoreminin çıkış noktası budur. $V=0$ olsaydı her $l$ serbest olurdu ve momentum korunurdu.`],
+o6:[R`Kaydır, sonra toplamı eski biçimine getirmek için sayacı yeniden adlandır.`,[
+R`$T$ toplamın içine girer, $e^{in\theta}$ sayıdır: $$T(a)|\theta\rangle=\sum_ne^{in\theta}|n+1\rangle$$`,
+R`Yeni sayaç $n'=n+1$, yani $n=n'-1$: $$\sum_{n'}e^{i(n'-1)\theta}|n'\rangle$$Toplam $-\infty$'dan $\infty$'a gittiği için sınırlar değişmez.`,
+R`Üssü ayır: $e^{i(n'-1)\theta}=e^{-i\theta}e^{in'\theta}$.`,
+R`$e^{-i\theta}$ her terimde aynı, dışarı al: $$e^{-i\theta}\sum_{n'}e^{in'\theta}|n'\rangle$$Kalan toplam $|\theta\rangle$'nın kendisi.`],R`$T(a)|\theta\rangle=e^{-i\theta}|\theta\rangle$. Özdeğer karmaşık olabilir, çünkü $T$ üniterdir, hermitik değildir.`],
+o7:[R`$H$'yi $|\theta\rangle$'ya uygula. Üç toplam çıkar, üçü de $|\theta\rangle$'nın katıdır.`,[
+R`İçeri sok: $$H|\theta\rangle=\sum_ne^{in\theta}E_0|n\rangle$$$$-\Delta\sum_ne^{in\theta}\big(|n+1\rangle+|n-1\rangle\big)$$`,
+R`Birinci toplam: $E_0|\theta\rangle$.`,
+R`İkinci toplam, sayacı bir geri al ($n\to n-1$): $$\sum_ne^{in\theta}|n+1\rangle=e^{-i\theta}|\theta\rangle$$`,
+R`Üçüncü toplam, sayacı bir ileri al ($n\to n+1$): $$\sum_ne^{in\theta}|n-1\rangle=e^{+i\theta}|\theta\rangle$$`,
+R`Birleştir: $$H|\theta\rangle=\left[E_0-\Delta(e^{i\theta}+e^{-i\theta})\right]|\theta\rangle$$`,
+R`Euler: $e^{i\theta}+e^{-i\theta}=2\cos\theta$.`,
+R`$\cos\theta$ en çok $+1$ ($\theta=0$), en az $-1$ ($\theta=\pm\pi$) olur.`],R`$E=E_0-2\Delta\cos\theta$. En alt $E_0-2\Delta$, en üst $E_0+2\Delta$, genişlik $4\Delta$. $\theta=ka$ koyarsan $E(k)$ çıkar.`],
+z11:[R`Özdeğer, özket, olasılık, sonra zaman evrimi. Çizgi hep aynı.`,[
+R`<b>a)</b> $x=-\lambda/\varepsilon$ ile determinant: $x(x^2-1)-x=x(x^2-2)=0$. $$E=0,\ \pm\sqrt2\,\varepsilon$$Toplam 0 = iz ✓`,
+R`$E=\pm\sqrt2\varepsilon$ için: ilk satır $v_2=\pm\sqrt2v_1$, son satır $v_2=\pm\sqrt2v_3$: $$|\pm\rangle=\frac12(1,\pm\sqrt2,1)$$`,
+R`$E=0$ için: $v_2=0$ ve $v_1+v_3=0$: $$|0\rangle=\frac1{\sqrt2}(1,0,-1)$$`,
+R`<b>b)</b> $|1\rangle$ ile iç çarpım, özketin ilk bileşenidir: $\frac12,\frac1{\sqrt2},\frac12$. Karesi: $\frac14,\frac12,\frac14$.`,
+R`<b>c)</b> Üçüncü oda genliği = (ilk bileşen)×(son bileşen)×faz, üç özket üzerinden toplam: $$\frac14e^{-i\phi}+\frac14e^{i\phi}-\frac12,\quad\phi=\frac{\sqrt2\varepsilon t}\hbar$$`,
+R`$=\frac12(\cos\phi-1)=-\sin^2\frac\phi2$. Karesini al.`],R`$P_3(t)=\sin^4\frac{\varepsilon t}{\sqrt2\,\hbar}$. $t=0$'da 0, sonra tam 1'e ulaşır.`],
+z12:[R`$x$ ve $p$ operatörlerini $a,a^\dagger$ ile kullan, fazları unutma.`,[
+R`<b>a)</b> Enerjiler $\frac32\hbar\omega$ ve $\frac52\hbar\omega$, yarı yarıya: $\langle H\rangle=2\hbar\omega$.`,
+R`<b>b)</b> $|1\rangle$ $e^{-3i\omega t/2}$, $|2\rangle$ $e^{-5i\omega t/2}$ alır. Göreli faz $e^{-i\omega t}$.`,
+R`$\langle1|x|1\rangle=\langle2|x|2\rangle=0$. Yalnızca çapraz terim kalır: $$\langle1|x|2\rangle=\sqrt{\frac\hbar{2m\omega}}\,\sqrt2=\sqrt{\frac\hbar{m\omega}}$$`,
+R`İki çapraz terimi topla ($\frac12$ olasılıktan gelir): $$\langle x\rangle=\frac12\sqrt{\frac\hbar{m\omega}}\left(e^{-i\omega t}+e^{i\omega t}\right)$$$$=\sqrt{\frac\hbar{m\omega}}\cos\omega t$$`,
+R`<b>c)</b> Ehrenfest: $\langle p\rangle=m\frac{d\langle x\rangle}{dt}$: $$\langle p\rangle=-\sqrt{m\hbar\omega}\,\sin\omega t$$`,
+R`<b>d)</b> $\pi|1\rangle=-|1\rangle$, $\pi|2\rangle=+|2\rangle$. Karışımın belirli paritesi yok; $\langle x\rangle\neq0$ olabilmesinin nedeni de bu.`],R`$\langle H\rangle=2\hbar\omega$, $\langle x\rangle=\sqrt{\frac\hbar{m\omega}}\cos\omega t$, $\langle p\rangle=-\sqrt{m\hbar\omega}\sin\omega t$, parite belirsiz.`],
+z13:[R`Her durumun matrisini ağırlığıyla topla, sonra iz al.`,[
+R`<b>a)</b> $$\rho=\frac34\begin{pmatrix}1&0\\0&0\end{pmatrix}+\frac14\cdot\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$$`,
+R`$$\rho=\frac18\begin{pmatrix}7&1\\1&1\end{pmatrix}$$İz: $\frac{7+1}8=1$ ✓`,
+R`<b>b)</b> Hermitik matriste $\mathrm{Tr}\rho^2$, bütün elemanların karelerinin toplamı: $$\frac{49+1+1+1}{64}=\frac{52}{64}=\frac{13}{16}$$1'den küçük: karışık.`,
+R`<b>c)</b> $\langle S_z\rangle=\frac\hbar2(\rho_{11}-\rho_{22})=\frac\hbar2\cdot\frac68=\frac{3\hbar}8$`,
+R`$\langle S_x\rangle=\frac\hbar2(\rho_{12}+\rho_{21})=\frac\hbar2\cdot\frac28=\frac\hbar8$`,
+R`$\rho$ gerçel: $\langle S_y\rangle=0$.`],R`$\mathrm{Tr}\rho^2=\frac{13}{16}$, karışık. $\langle\mathbf S\rangle=\left(\frac\hbar8,0,\frac{3\hbar}8\right)$. Kontrol: $\frac34\cdot\frac\hbar2=\frac{3\hbar}8$ ✓`],
+z14:[R`Sonsuz örgünün hesabı aynen geçerli. Tek yenilik: halka kapanınca her $\theta$ serbest olmaz.`,[
+R`<b>a)</b> $H$'yi içeri sok ve sayaçları kaydır: $$H|\theta\rangle=\left[E_0-\Delta(e^{-i\theta}+e^{i\theta})\right]|\theta\rangle$$$$E=E_0-2\Delta\cos\theta$$`,
+R`Sayaç kaydırmanın halkada da çalışması için $n=0$ ile $n=4$ aynı oda olmalı.`,
+R`<b>b)</b> Bunun şartı $e^{4i\theta}=1$: $4\theta=2\pi m$. $$\theta=0,\ \frac\pi2,\ \pi,\ -\frac\pi2$$4 atom, 4 durum ✓`,
+R`<b>c)</b> $\cos\theta=1,\ 0,\ -1,\ 0$ koy.`,
+R`Kontrol: enerjilerin toplamı $4E_0$ = matrisin izi ✓`],R`$E_0-2\Delta$ (tek), $E_0$ (iki katlı), $E_0+2\Delta$ (tek). İki katlı olanlar sağa ve sola dönen dalgalardır.`],
+z21:[R`Enerji ketleri $|\pm\rangle$. Fazları ekle ve ortalamaları al.`,[
+R`<b>a)</b> $E_\pm=\pm\frac{\hbar\omega}2$: $$|\alpha,t\rangle=\cos\tfrac\beta2\,e^{-i\omega t/2}|+\rangle$$$$+\sin\tfrac\beta2\,e^{i\omega t/2}|-\rangle$$`,
+R`<b>b)</b> $c_+,c_-$ katsayılar olsun. $\langle S_z\rangle=\frac\hbar2(|c_+|^2-|c_-|^2)$: $$\frac\hbar2\left(\cos^2\tfrac\beta2-\sin^2\tfrac\beta2\right)=\frac\hbar2\cos\beta$$`,
+R`$\langle S_x\rangle=\hbar\,\mathrm{Re}(c_+^*c_-)$ ve $c_+^*c_-=\frac12\sin\beta\,e^{i\omega t}$: $$\langle S_x\rangle=\frac\hbar2\sin\beta\cos\omega t$$`,
+R`$\langle S_y\rangle=\hbar\,\mathrm{Im}(c_+^*c_-)=\frac\hbar2\sin\beta\sin\omega t$`,
+R`<b>c)</b> $\langle S_x\rangle=\frac\hbar2(2P-1)$, buradan $P=\frac12+\frac{\langle S_x\rangle}\hbar$.`],R`Spin, z ile hep $\beta$ açısı yaparak koni üzerinde $\omega$ ile döner. $P=\frac12(1+\sin\beta\cos\omega t)$. Kontrol: $\beta=0$ için $\frac12$ ✓`],
+z22:[R`Merdiven katsayılarını matrise yaz, sonra sıradan özdeğer sorusu.`,[
+R`<b>a)</b> $J_+|1,0\rangle=\sqrt2\hbar|1,1\rangle$, $J_+|1,-1\rangle=\sqrt2\hbar|1,0\rangle$. $J_-=J_+^\dagger$. $$J_x=\frac{J_++J_-}2=\frac\hbar{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$$`,
+R`<b>b)</b> Parantezdeki matrisin özdeğerleri $0,\pm\sqrt2$ (determinant $x^3-2x=0$). $\frac\hbar{\sqrt2}$ ile çarp: $$\hbar,\ 0,\ -\hbar$$`,
+R`Beklenen de buydu: hiçbir yön özel değil, $J_z$ ile aynı değerler.`,
+R`<b>c)</b> Özketler: $\frac12(1,\pm\sqrt2,1)$ ve $\frac1{\sqrt2}(1,0,-1)$.`,
+R`$|1,1\rangle=(1,0,0)$ ile iç çarpımların karesi: $\frac14,\frac12,\frac14$.`,
+R`$\langle J_x^2\rangle=\frac14\hbar^2+0+\frac14\hbar^2=\frac{\hbar^2}2$`],R`$\hbar$: $\frac14$, $0$: $\frac12$, $-\hbar$: $\frac14$. $\langle J_x^2\rangle=\frac{\hbar^2}2$. Kontrol: $\frac12(J^2-J_z^2)=\frac12(2-1)\hbar^2$ ✓`],
+z23:[R`İki süzgeç var: parite ve $L_z$. Birinden bile geçemeyen sıfırdır.`,[
+R`$z$ tek. İki yanın paritesi $(-1)^l$ <b>farklı</b> olmalı.`,
+R`$[L_z,z]=0$: $z$, $m$'yi değiştirmez. İki yanın $m$'si <b>aynı</b> olmalı.`,
+R`$\langle100|z|200\rangle$: $l=0,0$ aynı parite. <b>Sıfır.</b>`,
+R`$\langle100|z|210\rangle$: parite farklı, $m=0,0$ aynı. <b>Sıfır değil.</b>`,
+R`$\langle210|z|210\rangle$: kendisiyle aynı parite. <b>Sıfır.</b>`,
+R`$\langle100|z|211\rangle$: parite uygun, ama $m=0$ ile 1 farklı. <b>Sıfır.</b>`,
+R`<b>b)</b> Teorem dejenere <b>olmayan</b> durumlar içindir. $|200\rangle$ ve $|210\rangle$ aynı enerjide: karışım da iyi ket ve belirli paritesi yok. Ortalama: $\langle z\rangle=\mathrm{Re}\langle200|z|210\rangle\neq0$.`],R`Yalnızca $\langle100|z|210\rangle\neq0$. b'de çelişki yok, çünkü teoremin "dejenerelik yok" şartı sağlanmıyor.`],
+z24:[R`Önce $p$, çünkü denklemi en kolay. Sonra $x$.`,[
+R`<b>a)</b> $\dot p=\frac{[p,H]}{i\hbar}=\frac{mg[p,x]}{i\hbar}=-mg$: $$p(t)=p_0-mgt$$`,
+R`$\dot x=\frac{[x,p^2]}{2m\,i\hbar}=\frac pm$. $p(t)$'yi koy ve integralini al: $$x(t)=x_0+\frac{p_0t}m-\frac12gt^2$$`,
+R`<b>b)</b> $x_0$ kendisiyle, $\frac12gt^2$ (sayı) her şeyle komüt eder. Kalan: $$[x(t),x_0]=\frac tm[p_0,x_0]=-\frac{i\hbar t}m$$`,
+R`<b>c)</b> $\Delta A\Delta B\ge\frac12|\langle[A,B]\rangle|$: $$\Delta x(t)\ \Delta x(0)\ge\frac{\hbar t}{2m}$$`,
+R`$g$ yalnızca sayı olan terimde görünüyor.`],R`$\Delta x(t)\ge\frac{\hbar t}{2m\,\Delta x(0)}$. $g$ değiştirmez: paket topluca düşer, yayılması serbest parçacıkla aynıdır.`],
+z31:[R`Hızı iki dik parçaya ayır, $L$ yaz, sonra $H=p\dot\theta-L$.`,[
+R`<b>a)</b> Çember boyunca hız $R\dot\theta$, dönmeden gelen hız $R\sin\theta\,\omega$. Birbirine dik: $$T=\frac12mR^2(\dot\theta^2+\omega^2\sin^2\theta)$$`,
+R`Yükseklik $-R\cos\theta$: $V=-mgR\cos\theta$. $L=T-V$.`,
+R`$p=\frac{\partial L}{\partial\dot\theta}=mR^2\dot\theta$. $H=p\dot\theta-L$: $$H=\frac{p^2}{2mR^2}-\frac12mR^2\omega^2\sin^2\theta$$$$-mgR\cos\theta$$`,
+R`<b>b)</b> $L$'de $t$ açıkça yok: $H$ korunur. Ama $T+V$'de $\omega^2$ terimi <b>artı</b> işaretli. $H\neq E$; motor iş yapar.`,
+R`<b>c)</b> Etkin potansiyelin türevi sıfır: $$\sin\theta\,(g-R\omega^2\cos\theta)=0$$`],R`$\theta=0$ ve $\theta=\pi$ her zaman; ayrıca $\omega^2>\frac gR$ ise $\cos\theta=\frac g{R\omega^2}$. Hızlı dönerse boncuk yukarı tırmanır.`],
+z32:[R`Toplam spin diline geç: orada $H$ köşegendir.`,[
+R`<b>a)</b> $\mathbf S_1\cdot\mathbf S_2=\frac12(S^2-S_1^2-S_2^2)$, $S_i^2=\frac34\hbar^2$.`,
+R`Triplet $S=1$: $\frac12(2-\frac32)\hbar^2=\frac{\hbar^2}4$. Singlet $S=0$: $\frac12(0-\frac32)\hbar^2=-\frac{3\hbar^2}4$. $$E_t=\frac{A\hbar^2}4\ (3\text{ katlı}),\quad E_s=-\frac{3A\hbar^2}4\ (1)$$`,
+R`<b>b)</b> $|{+-}\rangle=\frac1{\sqrt2}(|t\rangle+|s\rangle)$, $|{-+}\rangle=\frac1{\sqrt2}(|t\rangle-|s\rangle)$.`,
+R`Fazları ekle, $\langle{-+}|$ ile çarp: $$\frac12\left(e^{-iE_tt/\hbar}-e^{-iE_st/\hbar}\right)$$`,
+R`Karesi: $\sin^2\frac{(E_t-E_s)t}{2\hbar}$ ve $E_t-E_s=A\hbar^2$.`],R`$P=\sin^2\frac{A\hbar t}2$. Çift kuyuyla aynı hikâye: iki seviye, göreli faz, gidip gelme.`],
+z33:[R`2×2 matris: köşegende alan, köşegen dışında zıplama.`,[
+R`<b>a)</b> Sıra $|R\rangle,|L\rangle$. $-qEx$: sağda $-\varepsilon$, solda $+\varepsilon$: $$H=\begin{pmatrix}E_0-\varepsilon&-t\\-t&E_0+\varepsilon\end{pmatrix}$$`,
+R`$(E-E_0)^2-\varepsilon^2-t^2=0$: $$E=E_0\pm\sqrt{\varepsilon^2+t^2}$$`,
+R`<b>b)</b> $H$'nin $qE$'ye göre türevi $-x$. Taban enerjisinin türevi de bunun ortalamasıdır (Feynman-Hellmann): $$\langle x\rangle=-\frac{\partial E_g}{\partial(qE)}$$`,
+R`$E_g=E_0-\sqrt{(qEa)^2+t^2}$. Türevini al: $$\langle x\rangle=\frac{qEa^2}{\sqrt{(qEa)^2+t^2}}$$`,
+R`<b>c)</b> $E\to0$: $\langle x\rangle\approx\frac{qEa^2}t\to0$. Kalıcı dipol yok; alanla orantılı dipol oluşur.`,
+R`Büyük $E$: $\langle x\rangle\to a$. Parçacık tamamen sağda.`],R`$\langle x\rangle=\frac{qEa^2}{\sqrt{(qEa)^2+t^2}}$. $t$ küçükse minicik bir alan yeter: amonyak bu yüzden dipollü görünür.`],
+z34:[R`Dalgayı $Y_1^m$'lere ayır, katsayıların karesine bak.`,[
+R`$x+iy+z=r(\sin\theta\,e^{i\phi}+\cos\theta)$. İkisi de $l=1$.`,
+R`<b>a)</b> Tek değer var: $L^2=l(l+1)\hbar^2=2\hbar^2$, kesin.`,
+R`<b>b)</b> Tablodan: $$\sin\theta\,e^{i\phi}=-\sqrt{\frac{8\pi}3}\,Y_1^1$$$$\cos\theta=\sqrt{\frac{4\pi}3}\,Y_1^0$$`,
+R`Kareler $\frac{8\pi}3$ ve $\frac{4\pi}3$, oran 2'ye 1: $$P(\hbar)=\frac23,\quad P(0)=\frac13$$`,
+R`$\langle L_z\rangle=\frac23\hbar$.`,
+R`<b>c)</b> $\mathbf x\to-\mathbf x$ iken parantez işaret değiştirir, $f(r)$ değişmez: tek, $(-1)^1$ ✓`,
+R`$|\psi|^2$ çift, $z$ tek: $\langle z\rangle=0$.`],R`$L^2=2\hbar^2$; $L_z$: $\hbar$ ($\frac23$), $0$ ($\frac13$); $\langle L_z\rangle=\frac23\hbar$. Parite $-1$, $\langle z\rangle=0$.`],
+u1:[R`Çarpım kuralı işi iki küçük komütatöre böler. İkisini de <b>hesaplamadan bırakma</b>, puanın çoğu orada.`,[
+R`Böl: $$[\mathbf x\cdot\mathbf p,H]=\mathbf x\cdot[\mathbf p,H]+[\mathbf x,H]\cdot\mathbf p$$`,
+R`<b>$[\mathbf p,H]$:</b> $p$ kendi karesiyle komüt eder, yalnızca $V$ kalır: $$[\mathbf p,V(\mathbf x)]=-i\hbar\nabla V$$`,
+R`<b>$[\mathbf x,H]$:</b> $x$, $V(x)$ ile komüt eder, yalnızca $p^2$ kalır: $$[\mathbf x,\tfrac{\mathbf p^2}{2m}]=\frac{2i\hbar\mathbf p}{2m}=\frac{i\hbar\mathbf p}m$$`,
+R`Yerine koy: $$\mathbf x\cdot(-i\hbar\nabla V)+\frac{i\hbar\mathbf p}m\cdot\mathbf p$$`,
+R`$i\hbar$ parantezine al.`],R`$$[\mathbf x\cdot\mathbf p,H]=i\hbar\left(\frac{\mathbf p^2}m-\mathbf x\cdot\nabla V\right)$$Durağan durumda ortalaması 0: $2\langle T\rangle=\langle\mathbf x\cdot\nabla V\rangle$ (virial teoremi).`],
+u2:[R`"Ne söylersin?" sorusunda matrisi <b>yaz</b>, sonra gördüğün her özelliği sırala.`,[
+R`Köşegen: $\langle a_i|H|a_i\rangle=f(\langle a_i|a_i\rangle\langle a_j|a_i\rangle+\cdots)=0$, çünkü $\langle a_j|a_i\rangle=0$.`,
+R`Köşegen dışı: $\langle a_i|H|a_j\rangle=f$, $\langle a_j|H|a_i\rangle=f$: $$H=\begin{pmatrix}0&f\\f&0\end{pmatrix}=f\,\sigma_x$$`,
+R`$f$ gerçelse hermitiktir: çevirip eşleniğini alınca aynı kalır.`,
+R`Özdeğerler: $\lambda^2=f^2$, $\lambda=\pm f$. İyi ketler: $$\frac1{\sqrt2}(|a_i\rangle\pm|a_j\rangle)$$`,
+R`$A$ bu tabanda köşegen, $H$ değil: $[A,H]\neq0$. $A$ korunmaz, parçacık $a_i$ ile $a_j$ arasında gidip gelir.`,
+R`<b>$A$ ne olabilir?</b> İki özdeğerli ve $\sigma_x$ ile komüt etmeyen: $S_z$, özdeğerleri $\pm\frac\hbar2$.`],R`$H=f\sigma_x$: hermitik, köşegeni sıfır, özdeğerleri $\pm f$. $A$ örneğin $S_z$'dir, o zaman $H\propto S_x$.`],
+u3:[R`Üç adım: ketini döndür, fazları ekle, istenen yönle iç çarpım al.`,[
+R`<b>a)</b> Döndür: $$|\alpha,0\rangle=\left(\cos\tfrac\beta2-i\sigma_y\sin\tfrac\beta2\right)|+\rangle$$`,
+R`$-i\sigma_y|+\rangle=|-\rangle$ (matrisi sütunla çarp: $-i\cdot i=1$): $$|\alpha,0\rangle=\begin{pmatrix}\cos\frac\beta2\\\sin\frac\beta2\end{pmatrix}$$`,
+R`$H=\omega S_z$, enerjiler $\pm\frac{\hbar\omega}2$. ($\omega$, $B_0$ ile orantılı.) Fazları ekle: $$|\alpha,t\rangle=\begin{pmatrix}e^{-i\omega t/2}\cos\frac\beta2\\e^{i\omega t/2}\sin\frac\beta2\end{pmatrix}$$`,
+R`<b>b)</b> $|S_x;+\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$ ile çarp: $$\frac1{\sqrt2}\left(e^{-i\omega t/2}\cos\tfrac\beta2+e^{i\omega t/2}\sin\tfrac\beta2\right)$$`,
+R`Kare al. $|a+b|^2=|a|^2+|b|^2+2\mathrm{Re}(a^*b)$: $$\frac12\left(1+2\cos\tfrac\beta2\sin\tfrac\beta2\cos\omega t\right)$$`,
+R`$2\cos\frac\beta2\sin\frac\beta2=\sin\beta$.`],R`$P=\frac12(1+\sin\beta\cos\omega t)$. Kontrol: $\beta=\frac\pi2$, $t=0$ için 1 ✓; $\beta=0$ için hep $\frac12$ ✓`],
+u4:[R`İyi ket zamanla yalnızca faz kazanır. Fazın büyüklüğü 1'dir. Cevap bundan ibaret.`,[
+R`<b>a)</b> $[H,A]=0$ ve dejenerelik yok: $|a_i\rangle$, $H$'nin de iyi keti: $H|a_i\rangle=E_i|a_i\rangle$.`,
+R`$$|\alpha,t\rangle=e^{-iHt/\hbar}|a_i\rangle=e^{-iE_it/\hbar}|a_i\rangle$$`,
+R`<b>b)</b> Başlangıçla iç çarpım: $$C(t)=\langle a_i|a_i\rangle e^{-iE_it/\hbar}=e^{-iE_it/\hbar}$$`,
+R`$$|C(t)|^2=1$$Ne kadar zaman geçerse geçsin durum kendine tamamen benzer. Adı bu yüzden <b>durağan durum</b>.`,
+R`Karışım olsaydı farklı fazlar birbirini söndürür, $|C|$ zamanla 1'in altına inerdi.`,
+R`<b>c)</b> $\frac{dA}{dt}=\frac{[A,H]}{i\hbar}=0$.`],R`$|C(t)|=1$. $A$ bir <b>hareket sabitidir</b> (korunan nicelik).`],
+u5:[R`Ezber cümlesi: Schrödinger'de <b>ket</b> yürür, Heisenberg'de <b>operatör</b> yürür, ölçüm sonucu aynıdır.`,[
+R`<b>Schrödinger:</b> operatör sabit, ket hareketli: $$|\alpha,t\rangle=U|\alpha,0\rangle,\quad U=e^{-iHt/\hbar}$$$$i\hbar\frac{\partial}{\partial t}|\alpha,t\rangle=H|\alpha,t\rangle$$`,
+R`<b>Heisenberg:</b> ket sabit, operatör hareketli: $$A_H(t)=U^\dagger A\,U$$$$\frac{dA_H}{dt}=\frac{[A_H,H]}{i\hbar}$$`,
+R`<b>Neden aynı?</b> Parantezi farklı yere koyuyoruz: $$\langle\alpha,0|U^\dagger A\,U|\alpha,0\rangle$$$U$'yu kete verirsen Schrödinger, $A$'ya verirsen Heisenberg.`,
+R`<b>Benzetme:</b> dansçı döner, kamera sabit; ya da dansçı durur, kamera ters döner. Film aynı.`,
+R`<b>Baz ketleri:</b> Schrödinger'de sabit, Heisenberg'de ters yönde döner: $|a',t\rangle_H=U^\dagger|a'\rangle$.`],R`Bu formülleri ve "beklenen değer aynı" cümlesini yaz. Bir de örnek ver: serbest parçacıkta $x(t)=x_0+\frac{p_0}mt$.`],
+u6:[R`Dört kısa cevap, yalnızca c'de hesap var.`,[
+R`<b>a)</b> Sayı operatörü: $N|n\rangle=n|n\rangle$. Kaçıncı basamakta olduğunu söyler.`,
+R`<b>b)</b> Hançerlide sıra ters döner: $$N^\dagger=(a^\dagger a)^\dagger=a^\dagger(a^\dagger)^\dagger=a^\dagger a=N$$Hermitik. <b>Dikkat:</b> hermitik $N^\dagger=N$ demektir. $N^\dagger=N^{-1}$ <b>üniter</b> demektir, başka şeydir.`,
+R`<b>c)</b> Çarp, sırayı bozma: $$a^\dagger a=\frac{m\omega}{2\hbar}\left(x-\frac{ip}{m\omega}\right)\left(x+\frac{ip}{m\omega}\right)$$`,
+R`$$=\frac{m\omega}{2\hbar}\left(x^2+\frac{p^2}{m^2\omega^2}+\frac i{m\omega}[x,p]\right)$$`,
+R`$[x,p]=i\hbar$ koy. İlk iki terim $\frac H{\hbar\omega}$, sonuncusu $-\frac12$: $$N=\frac H{\hbar\omega}-\frac12$$`,
+R`<b>d)</b> $H$ yalnızca $N$'den ve sayıdan oluşuyor: $[N,H]=\hbar\omega[N,N]=0$.`],R`$H=\hbar\omega\left(N+\frac12\right)$. $N$ hermitiktir ve hareket sabitidir.`],
+u7:[R`Boş bırakma. Soruyu sen seçiyorsun, yani cevabı evde hazırlayabilirsin.`,[
+R`<b>Önerim:</b> "Kendi sorularım"daki 60° döndürülen spin sorusu. 3. soruyla aynı aileden, ikisini birden çalışmış olursun.`,
+R`<b>Soruyu yaz:</b> $|+\rangle$ durumundaki spin 1/2, y etrafında $60^\circ$ döndürülüyor. $P(\pm)$, $\langle S_z\rangle$, $\langle S_x\rangle$ nedir?`,
+R`<b>Döndür:</b> $$|\alpha\rangle=\cos30^\circ|+\rangle+\sin30^\circ|-\rangle$$$$=\frac{\sqrt3}2|+\rangle+\frac12|-\rangle$$`,
+R`<b>Olasılık:</b> $P(+)=\frac34$, $P(-)=\frac14$`,
+R`<b>Ortalama:</b> $\langle S_z\rangle=\frac\hbar2\left(\frac34-\frac14\right)=\frac\hbar4$, $\langle S_x\rangle=\hbar\cdot\frac{\sqrt3}2\cdot\frac12=\frac{\sqrt3}4\hbar$`,
+R`<b>Yorum cümlesi ekle:</b> "Ok 60° eğildi; $\langle S_z\rangle=\frac\hbar2\cos60^\circ$, $\langle S_x\rangle=\frac\hbar2\sin60^\circ$."`],R`Soruyu, çözümü ve bir yorum cümlesini kâğıda 5 dakikada bakmadan yazabiliyorsan hazırsın. Komütatör yazacaksan $i\hbar$'yi unutma: $[S_x,S_y]=i\hbar S_z$.`],
+z41:[R`Küçük komütatörleri bul, $V(r)$ için geometriyi kullan.`,[
+R`$[L_z,x]=[xp_y-yp_x,x]=-y[p_x,x]=+i\hbar y$`,
+R`$[L_z,y]=x[p_y,y]=-i\hbar x$`,
+R`Aynı kalıp momentumda: $[L_z,p_x]=i\hbar p_y$, $[L_z,p_y]=-i\hbar p_x$.`,
+R`$\mathbf p^2$: $$[L_z,p_x^2+p_y^2]=2i\hbar p_xp_y-2i\hbar p_xp_y=0$$`,
+R`$V(r)$: $L_z=-i\hbar\frac\partial{\partial\phi}$ ve $V(r)$'de $\phi$ yok: $[L_z,V]=0$.`],R`$[L_z,H]=0$: $L_z$ hareket sabitidir. Nedeni dönme simetrisi.`],
+z42:[R`Vizedeki takas sorusunun çift kuyu hâli.`,[
+R`Köşegen 0, köşegen dışı $-f$: $$H=\begin{pmatrix}0&-f\\-f&0\end{pmatrix}=-f\sigma_x$$`,
+R`Özdeğerler $\mp f$. $|S\rangle=\frac{|R\rangle+|L\rangle}{\sqrt2}$'ye uygula: $H|S\rangle=-f|S\rangle$ (taban).`,
+R`$|A\rangle=\frac{|R\rangle-|L\rangle}{\sqrt2}$: $H|A\rangle=+f|A\rangle$.`,
+R`Parite de $|L\rangle\leftrightarrow|R\rangle$ takas eder: $\pi=\sigma_x$.`],R`$H=-f\pi$, dolayısıyla $[H,\pi]=0$. Enerjiler $\mp f$, iyi ketler $|S\rangle$ (çift) ve $|A\rangle$ (tek).`],
+z43:[R`Karesinin izini al, sonra iki ortalama.`,[
+R`Elemanların karelerini topla: $$\mathrm{Tr}\rho^2=\frac14(1+p^2+p^2+1)=\frac{1+p^2}2$$`,
+R`1'e eşit olması için $p=1$.`,
+R`$\langle S_x\rangle=\frac\hbar2(\rho_{12}+\rho_{21})=\frac\hbar2p$`,
+R`$\langle S_z\rangle=\frac\hbar2(\rho_{11}-\rho_{22})=0$`],R`$p=1$: saf, tamamen x yönünde. $p=0$: $\rho=\frac12\mathbf 1$, tamamen karışık, hiçbir yön özel değil. Arası kısmen polarize.`],
+z44:[R`Üç satırlık ispat ve bir yorum.`,[
+R`Dejenere değil: $\pi|n\rangle=\pm|n\rangle$.`,
+R`$\pi\,\mathbf x\,\pi^\dagger=-\mathbf x$ olduğundan: $$\langle n|\mathbf x|n\rangle=(\pm1)^2\langle n|(-\mathbf x)|n\rangle$$`,
+R`Kendi eksisine eşit: 0.`,
+R`<b>Dejenereyse:</b> çift ve tek iki durum aynı enerjide olabilir. Karışımları da iyi kettir, ama belirli paritesi yoktur. Birinci adım çalışmaz.`],R`Dejenere değilse $\langle q\mathbf x\rangle=0$: kalıcı dipol yok. Dejenereyse sıfırdan farklı olabilir (örneğin hidrojenin 2s-2p karışımı).`],
+z45:[R`Tanım sorusunda şablon: tanım, formül, örnek, sonuç.`,[
+R`<b>Ortak tanım:</b> $T^\dagger HT=H$, yani $[H,T]=0$.`,
+R`<b>Sürekli:</b> istediğin kadar küçük yapılabilir. Üreteci vardır: $$T=1-\frac i\hbar\varepsilon G$$$[G,H]=0$, $G$ korunur.`,
+R`Örnek: öteleme → $\mathbf p$, dönme → $\mathbf J$.`,
+R`<b>Kesikli:</b> ya yapılır ya yapılmaz, "azıcık" yoktur. Üreteci yok; operatörün <b>kendi özdeğeri</b> korunur.`,
+R`Örnek: parite → $\pm1$. Örgü adımı $T(a)$ → $e^{-i\theta}$, yani kristal momentumu $k$.`],R`Sürekli: merdivensiz rampa. Kesikli: basamak. İkisinde de simetri bir şeyi korur.`],
+z46:[R`Vizedeki $N$ sorusunun açısal momentum hâli.`,[
+R`<b>a)</b> $m$'yi bir artırır: $$J_+|j,m\rangle=\hbar\sqrt{(j-m)(j+m+1)}\,|j,m+1\rangle$$`,
+R`<b>b)</b> $J_+^\dagger=(J_x+iJ_y)^\dagger=J_x-iJ_y=J_-\neq J_+$. Hermitik değil, ölçülemez.`,
+R`<b>c)</b> $$J_-J_+=J_x^2+J_y^2+i[J_x,J_y]=J^2-J_z^2-\hbar J_z$$`,
+R`<b>d)</b> $[J_+,H]=\omega[J_+,J_z]=-\hbar\omega J_+\neq0$.`,
+R`Heisenberg: $\dot J_+=\frac{-\hbar\omega J_+}{i\hbar}=i\omega J_+$, yani $J_+(t)=J_+(0)e^{i\omega t}$: döner.`],R`Hareket sabiti değil. Ama $J_-J_+$ hareket sabitidir, çünkü yalnızca $J^2$ ve $J_z$'den oluşur.`],
+z47:[R`Hazır gideceğin ikinci soru. Chapter 4 sorulmadıysa bunu sen yaz.`,[
+R`<b>Verilen:</b> $$H|n\rangle=E_0|n\rangle-\Delta|n+1\rangle-\Delta|n-1\rangle$$$$|\theta\rangle=\sum_ne^{in\theta}|n\rangle$$`,
+R`Sayaçları kaydır: $|n+1\rangle$ toplamı $e^{-i\theta}|\theta\rangle$, $|n-1\rangle$ toplamı $e^{i\theta}|\theta\rangle$ verir.`,
+R`$$H|\theta\rangle=\left[E_0-\Delta(e^{i\theta}+e^{-i\theta})\right]|\theta\rangle$$`,
+R`<b>Yorum:</b> tek seviye, genişliği $4\Delta$ olan bir banda açıldı.`],R`$E=E_0-2\Delta\cos\theta$, $\theta=ka$.`],
+i1:[R`Operatörü özdeğer ve özketlerinden kur, sonra $|\pm\rangle_x$'leri yerine koy.`,[
+R`$S_x$'in özdeğerleri $\pm\frac\hbar2$: $$S_x=\frac\hbar2\Big(|+\rangle_x\,{}_x\langle+|-|-\rangle_x\,{}_x\langle-|\Big)$$`,
+R`Birinci izdüşümü aç ($\frac1{\sqrt2}\cdot\frac1{\sqrt2}=\frac12$): $$\frac12\big(|+\rangle\langle+|+|+\rangle\langle-|$$$$+|-\rangle\langle+|+|-\rangle\langle-|\big)$$`,
+R`İkincisi aynı, yalnızca çapraz terimler eksi: $$\frac12\big(|+\rangle\langle+|-|+\rangle\langle-|$$$$-|-\rangle\langle+|+|-\rangle\langle-|\big)$$`,
+R`Çıkar: düz terimler gider, çaprazlar ikiye katlanır: $$S_x=\frac\hbar2\big(|+\rangle\langle-|+|-\rangle\langle+|\big)$$`,
+R`Matrisi: $\frac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}$ ✓`,
+R`<b>Ortalama:</b> $S_x|+\rangle=\frac\hbar2|-\rangle$, $\langle+|-\rangle=0$: $\langle S_x\rangle=0$.`],R`$S_x=\frac\hbar2(|+\rangle\langle-|+|-\rangle\langle+|)$. Oku ters çevirir. $|+\rangle$'da ortalaması 0, çünkü $\pm\frac\hbar2$ yarı yarıya çıkar.`],
+i2:[R`İki sırayı da uygula, aynı sayının çıktığını göster.`,[
+R`Ortak özket: $A|a,b\rangle=a|a,b\rangle$, $B|a,b\rangle=b|a,b\rangle$.`,
+R`Önce $B$, sonra $A$. $b$ sayı, öne çıkar: $$AB|a,b\rangle=b\,A|a,b\rangle=ab|a,b\rangle$$`,
+R`Önce $A$, sonra $B$: $$BA|a,b\rangle=a\,B|a,b\rangle=ba|a,b\rangle$$`,
+R`Sayılarda sıra önemsiz, $ab=ba$. Çıkar: $$[A,B]|a,b\rangle=0$$`,
+R`Küme tam olduğundan her durum bunların toplamıdır: $|\alpha\rangle=\sum c_{ab}|a,b\rangle$. Her birinde 0 ise hepsinde 0.`],R`$[A,B]=0$. Son adımı unutma: <b>tek bir</b> ortak ket yetmez, tam küme gerekir.`],
+i3:[R`Kısa cevap: komütatör, $i\hbar$ çarpı türev gibi davranır.`,[
+R`<b>$[x,F(p)]$.</b> Başla: $[x,p]=i\hbar$.`,
+R`$[x,p^2]=[x,p]p+p[x,p]=2i\hbar p$`,
+R`Her çarpan bir $i\hbar$ bırakır. $n$ tane $p$ varsa: $$[x,p^n]=i\hbar\,n\,p^{n-1}$$Bu, $i\hbar$ çarpı $p^n$'nin türevi.`,
+R`$F(p)=\sum f_np^n$ (kuvvet serisi). Topla: $$[x,F(p)]=i\hbar\frac{dF}{dp}$$`,
+R`<b>$[p,G(x)]$.</b> $p=-i\hbar\frac d{dx}$ koy ve $\psi$'ye uygula: $$-i\hbar(G\psi)'+i\hbar G\psi'$$`,
+R`Çarpım kuralı: $(G\psi)'=G'\psi+G\psi'$. $G\psi'$ terimleri götürür: $$[p,G]\psi=-i\hbar G'\psi$$`],R`$[x,F(p)]=i\hbar\frac{dF}{dp}$ ve $[p,G(x)]=-i\hbar\frac{dG}{dx}$. Üç boyutta türev yerine $\nabla$ gelir. 2. vizenin 1. sorusu tam bunları kullanıyordu.`],
+i4:[R`Aynı $\langle a''|A|a'\rangle$'yi iki yoldan hesapla. Tek eşitlikten iki sonuç birden çıkar.`,[
+R`$A|a'\rangle=a'|a'\rangle$. Soldan $\langle a''|$: $$\langle a''|A|a'\rangle=a'\langle a''|a'\rangle$$`,
+R`$A|a''\rangle=a''|a''\rangle$'nin hançerlisi, $A^\dagger=A$ ile: $$\langle a''|A=a''^*\langle a''|$$Sağdan $|a'\rangle$: $$\langle a''|A|a'\rangle=a''^*\langle a''|a'\rangle$$`,
+R`İki ifadeyi çıkar: $$(a'-a''^*)\,\langle a''|a'\rangle=0$$`,
+R`<b>Gerçellik:</b> $a''=a'$ al. $\langle a'|a'\rangle>0$ olduğundan parantez sıfır: $a'=a'^*$. Gerçel.`,
+R`<b>Diklik:</b> $a''\neq a'$ al. Özdeğerler gerçel olduğundan parantez $a'-a''\neq0$. O hâlde $\langle a''|a'\rangle=0$.`,
+R`<b>Ortonormallik:</b> her keti boyuna böl: $\langle a''|a'\rangle=\delta_{a''a'}$. Dejenere durumlarda dik bir takım ayrıca <b>seçilir</b> (Gram-Schmidt).`],R`Özdeğerler gerçel, farklı özdeğerlerin özketleri dik. Anlamı: ölçüm gerçel sayı verir ve farklı sonuçlar karışmaz.`],
+i5:[R`Hançerlide $i$ işaret değiştirir, $p$ değişmez. Bu kadar.`,[
+R`Yaz: $$T(dx)=1-\frac i\hbar p\,dx$$`,
+R`Hançerlisini al. $1^\dagger=1$, $(-i)^*=+i$, $p^\dagger=p$, $dx$ gerçel: $$T^\dagger(dx)=1+\frac i\hbar p\,dx$$`,
+R`Öte yandan tanımda $dx$ yerine $-dx$ koy: $$T(-dx)=1-\frac i\hbar p(-dx)=1+\frac i\hbar p\,dx$$`,
+R`İkisi aynı.`,
+R`<b>Ek puan:</b> $T^\dagger T=1+O(dx^2)$, yani $T$ üniter. $T^\dagger=T^{-1}$: ileri kaydırmanın tersi geri kaydırmaktır.`],R`$T^\dagger(dx)=T(-dx)=T^{-1}(dx)$. Sonlu kaydırmada da doğru: $(e^{-ipl/\hbar})^\dagger=e^{+ipl/\hbar}$.`],
+j1:[R`Kural: iki üstel, üreteçleri komüt ediyorsa komüt eder. Sonuç ya 0'dır ya değildir; "$i\hbar$" diye yazılmaz, o yalnızca $[x,p]$ gibi üreteçlere özgüdür.`,[
+R`<b>a) Evet.</b> Üreteç $\mathbf p$, bileşenleri komüt eder: $[p_i,p_j]=0$. $$T(\mathbf d)T(\mathbf d')=T(\mathbf d+\mathbf d')=T(\mathbf d')T(\mathbf d)$$Önce sağa sonra yukarı gitmekle tersi aynı yere çıkarır.`,
+R`<b>b) Evet, eksen aynı.</b> $$D_n(\phi)D_n(\phi')=D_n(\phi+\phi')$$Farklı eksenlerde <b>hayır</b>: $[J_x,J_y]=i\hbar J_z\neq0$. Bunu mutlaka ekle.`,
+R`<b>c) Hayır.</b> $\mathbf p$ tek: $\pi\mathbf p\pi^{-1}=-\mathbf p$. $$\pi\,T(\mathbf d)\,\pi^{-1}=e^{+i\mathbf p\cdot\mathbf d/\hbar}=T(-\mathbf d)$$$$\pi T(\mathbf d)=T(-\mathbf d)\pi$$`,
+R`Sayıyla gör: $x=1$, $d=2$. Kaydır-yansıt: $3\to-3$. Yansıt-kaydır: $-1\to1$. Farklı.`,
+R`<b>d) Evet.</b> $\mathbf J$ çift: $\pi\mathbf J\pi^{-1}=\mathbf J$. $$\pi D_n(\phi)\pi^{-1}=D_n(\phi)$$`],R`a evet, b evet (aynı eksen), c <b>hayır</b>, d evet. Ezber: parite $\mathbf p$'yi çevirir, $\mathbf J$'yi çevirmez.`],
+j2:[R`Operatörü ortak kete uygula, bir sayı denklemi çıkar.`,[
+R`<b>a)</b> $A|a,b\rangle=a|a,b\rangle$, $B|a,b\rangle=b|a,b\rangle$: $$(AB+BA)|a,b\rangle=2ab|a,b\rangle=0$$`,
+R`Ket sıfır değil, o hâlde $ab=0$: <b>en az biri sıfır</b>. (İkisi birden sıfır olmak zorunda değil.)`,
+R`<b>b)</b> $\{\pi,x\}=0$ ve $\{\pi,p\}=0$. $\pi$'nin özdeğeri $\pm1$, hiç sıfır olamaz. Demek ki ortak kette $x=0$ (ya da $p=0$) olmalı.`,
+R`Sorun: $x\neq0$ olan $|x\rangle$'in paritesi belli değildir. $\pi|x\rangle=|-x\rangle$ başka bir kettir.`,
+R`<b>c)</b> İkisini birleştir: $$|x;\pm\rangle=\frac1{\sqrt2}\big(|x\rangle\pm|-x\rangle\big)$$`,
+R`Kontrol: $\pi|x;\pm\rangle=\pm|x;\pm\rangle$. Parite belli oldu.`,
+R`Bedeli: artık $x$'in özketi değil, $\langle x\rangle=0$. Momentumda aynı şey $\cos kx$ ve $\sin kx$'tir.`],R`a) $ab=0$. b) $\pi=\pm1$ olduğundan yalnızca $x=0$ ya da $p=0$ ortak olabilir. c) $\frac1{\sqrt2}(|x\rangle\pm|-x\rangle)$: parite kazanılır, kesin konum kaybedilir. Çift kuyunun $|S\rangle,|A\rangle$'sı da budur.`],
+j3:[R`$J_+J_-$'yi aç. Dört terim çıkar, ikisi bir komütatör olur.`,[
+R`$$J_+J_-=(J_x+iJ_y)(J_x-iJ_y)$$`,
+R`Dört terim, sırayı koru: $$J_x^2-iJ_xJ_y+iJ_yJ_x+J_y^2$$(Sonda $i\cdot(-i)=1$.)`,
+R`Ortadaki ikisini topla: $$-i(J_xJ_y-J_yJ_x)=-i[J_x,J_y]$$`,
+R`$[J_x,J_y]=i\hbar J_z$: $-i\cdot i\hbar J_z=+\hbar J_z$. $$J_+J_-=J_x^2+J_y^2+\hbar J_z$$`,
+R`$J_x^2+J_y^2=J^2-J_z^2$ koy: $$J_+J_-=J^2-J_z^2+\hbar J_z$$`,
+R`$J^2$'yi yalnız bırak.`],R`$J^2=J_z^2+J_+J_--\hbar J_z$ ∎ Kontrol: en alt basamakta ($m=-j$) $J_-$ sıfır verir: $\hbar^2(j^2+j)$ ✓`],
+j4:[R`Her madde: bir cümle ve bir formül. Beş madde, beşer puan.`,[
+R`<b>1. Sıra fark etmez:</b> $AH=HA$.`,
+R`<b>2. Ortak özketleri vardır:</b> $$H(A|n\rangle)=AH|n\rangle=E_n(A|n\rangle)$$$A|n\rangle$ de $E_n$'de. Dejenerelik yok: $A|n\rangle=a_n|n\rangle$.`,
+R`<b>3. Aynı anda köşegendirler:</b> $|n\rangle$ tabanında iki matris de köşegen. $m\neq n$ için $\langle m|A|n\rangle=0$, çünkü $(E_n-E_m)\langle m|A|n\rangle=0$.`,
+R`<b>4. Birlikte kesin ölçülebilirler:</b> birini ölçmek diğerinin bilgisini bozmaz. Belirsizlik alt sınırı 0: $$\Delta A\,\Delta H\ge\tfrac12|\langle[A,H]\rangle|=0$$`,
+R`<b>5. $A$ korunur:</b> $$\frac{dA}{dt}=\frac{[A,H]}{i\hbar}=0$$$A$ bir hareket sabitidir ($A$ zamana açıkça bağlı değilse).`,
+R`<b>6. Simetri:</b> $A$ üreteçse $e^{-i\varepsilon A/\hbar}$, $H$'yi değiştirmez. Örnek: $A=\mathbf p$ ise öteleme simetrisi.`,
+R`<b>7. Durağanlık:</b> $A$'nın özketi zamanla yalnızca faz alır, $|C(t)|=1$. 2. vizenin 4. sorusu buydu.`],R`Ezber listesi: <b>sıra, ortak ket, köşegen, birlikte ölçüm, korunum, simetri, durağanlık.</b> Her birine bir formül ekle.`],
+j5:[R`Önce dört bağsız, dört bağlı durumu yaz. Sonra singletin içinde "birinci ↑" olan parçayı bul.`,[
+R`<b>Bağsız (uncoupled):</b> her spinin kendi oku: $$|{\uparrow\uparrow}\rangle,\ |{\uparrow\downarrow}\rangle,\ |{\downarrow\uparrow}\rangle,\ |{\downarrow\downarrow}\rangle$$`,
+R`<b>Bağlı (coupled), $|S,M\rangle$.</b> Triplet: $$|1,1\rangle=|{\uparrow\uparrow}\rangle,\quad|1,-1\rangle=|{\downarrow\downarrow}\rangle$$$$|1,0\rangle=\frac1{\sqrt2}\big(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle\big)$$`,
+R`Singlet: $$|0,0\rangle=\frac1{\sqrt2}\big(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle\big)$$`,
+R`$S_{1z}=+\frac\hbar2$ için birinci ok yukarı. İkincisi ne olursa olsun: $|{\uparrow\uparrow}\rangle$ ve $|{\uparrow\downarrow}\rangle$.`,
+R`İç çarpımlar: $$\langle{\uparrow\uparrow}|0,0\rangle=0,\quad\langle{\uparrow\downarrow}|0,0\rangle=\frac1{\sqrt2}$$`,
+R`Karelerini topla: $P=0+\frac12$.`],R`$P\left(S_{1z}=+\frac\hbar2\right)=\frac12$. Toplam spin kesin 0, ama tek tek oklar tamamen belirsiz. Birincisi ↑ çıkarsa ikincisi kesin ↓.`],
+j6:[R`Bu soruda tam puan aldıran çözüm. Finalde de aynısı hazır olsun.`,[
+R`<b>Soru:</b> $|+\rangle$ durumundaki spin, y etrafında $60^\circ$ döndürülüyor. Yeni durum ve olasılıklar?`,
+R`$$D_y(\beta)|+\rangle=\cos\tfrac\beta2|+\rangle+\sin\tfrac\beta2|-\rangle$$`,
+R`$\beta=60^\circ$: $$|\alpha\rangle=\frac{\sqrt3}2|+\rangle+\frac12|-\rangle$$`,
+R`$P(+)=\frac34$, $P(-)=\frac14$, toplam 1 ✓`,
+R`<b>Bir satır daha ekle:</b> $\langle S_z\rangle=\frac\hbar2\left(\frac34-\frac14\right)=\frac\hbar4=\frac\hbar2\cos60^\circ$`],R`Küçük düzeltme: sol tarafa $D_y(60^\circ)$ değil, $D_y(60^\circ)|+\rangle$ yaz. Operatör tek başına bir kete eşit olmaz.`]
 };
 
 /* Bölüm sonu canavarları: [id, ders, seviye, 0, ad, soru, ipucu, adımlar, bölüm, cevap] — sorular özgündür */
@@ -1105,10 +1505,13 @@ const M=[
 ['x45','dalgaparite',2,0,'Işık Kapısı Bekçisi',R`Elektrik dipol geçişi $\langle n'l'm'|z|nlm\rangle$ ile belirlenir. 3d ($l=2,m=0$) durumundan hangi $l',m'$ mümkün?`,R`$z$ tek pariteli ve $k=1,q=0$ tensörü.`,[R`Parite: $(-1)^{l'+l+1}=1$, yani $l'-l$ tek.`,R`Üçgen: $|l-1|\le l'\le l+1$: $1,2,3$`,R`İkisi birlikte: $l'=1,3$. $q=0$: $m'=m$.`],'bol4',R`$l'=1$ ya da $3$, $m'=0$. Genel kural: $\Delta l=\pm1$, $z$ için $\Delta m=0$.`],
 ['x46','ciftkuyu',2,0,'Kalıcı Dipol Hayaleti',R`Çift kuyuda $\langle R|x|R\rangle=a$, $\langle L|x|L\rangle=-a$, $\langle R|x|L\rangle\approx0$. $|S\rangle$ ve $|A\rangle$'da $\langle x\rangle$? $|R\rangle$'den başlayınca $\langle x\rangle(\tau)$?`,R`$P_R-P_L$ yeterli.`,[R`$|S\rangle,|A\rangle$ belirli pariteli, $x$ tek: $\langle x\rangle=0$`,R`$P_R=\cos^2\frac{t\tau}\hbar$, $P_L=\sin^2\frac{t\tau}\hbar$`,R`$\langle x\rangle=a(P_R-P_L)$`],'bol4',R`$|S\rangle,|A\rangle$'da 0. $\langle x\rangle(\tau)=a\cos\frac{2t\tau}\hbar$: frekans tam $\Delta E/\hbar$.`],
 ['x47','parite',3,0,'Sol Elli Canavar',R`$H=\frac{\mathbf p^2}{2m}+V(r)+\lambda\,\mathbf S\cdot\mathbf p$. $\pi$, $\mathbf J$, $\mathbf L$'den hangileri korunur? $\lambda=0$'ın dejenere olmayan pariteli bir durumunda $\langle\mathbf S\cdot\mathbf p\rangle$?`,R`$\mathbf S\cdot\mathbf p$ bir psödoskaler: döndürmeye karşı skaler, aynada işaret değiştirir.`,[R`Dönmede değişmez: $[\mathbf J,H]=0$`,R`$\pi^\dagger(\mathbf S\cdot\mathbf p)\pi=-\mathbf S\cdot\mathbf p$: parite bozulur.`,R`$\mathbf L$ yalnız $\mathbf p$'yi döndürür, $\mathbf S$'yi değil: korunmaz.`,R`Tek operatörün pariteli durumdaki ortalaması 0.`],'bol4',R`Yalnızca $\mathbf J$ korunur (ve $H$). $\langle\mathbf S\cdot\mathbf p\rangle=0$. Doğadaki zayıf etkileşim pariteyi böyle terimlerle bozar.`]
-];
+,
+['x48','sikibag',2,0,'İki Oda Atlayan Canavar',R`Parçacık en yakın komşuya $-\Delta$, <b>ikinci</b> komşuya $-\Delta_2$ ile zıplayabiliyor. $E(k)$'yı bul. $k=0$ yakınında etkin kütle nedir?`,R`İkinci komşu sayacı 2 kaydırır.`,[R`$\sum_ne^{in\theta}(|n+2\rangle+|n-2\rangle)=2\cos2\theta\,|\theta\rangle$`,R`$E=E_0-2\Delta\cos ka-2\Delta_2\cos2ka$`,R`Küçük $k$: $\cos ka\approx1-\frac{k^2a^2}2$, $\cos2ka\approx1-2k^2a^2$`,R`$k^2$ katsayısı: $\Delta a^2+4\Delta_2a^2=\frac{\hbar^2}{2m^*}$`],'bol4',R`$E=E_0-2\Delta\cos ka-2\Delta_2\cos2ka$, $m^*=\frac{\hbar^2}{2a^2(\Delta+4\Delta_2)}$. Uzağa zıplamak elektronu hafifletir.`],
+['x49','bloch',3,0,'İttikçe Geri Gelen Canavar',R`$E(k)=E_0-2\Delta\cos ka$ bandındaki elektrona sabit $F$ kuvveti etki ediyor: $\hbar\dot k=F$. Grup hızı $v=\frac1\hbar\frac{dE}{dk}$. $k(0)=0$. $x(t)$'yi bul. Elektron sonsuza gider mi?`,R`Önce $k(t)$, sonra $v(t)$, sonra integral.`,[R`$k=\frac{Ft}\hbar$`,R`$v=\frac{2\Delta a}\hbar\sin ka=\frac{2\Delta a}\hbar\sin\frac{Fat}\hbar$`,R`İntegralini al: $x-x_0=\frac{2\Delta}F\left(1-\cos\frac{Fat}\hbar\right)$`,R`Kontrol: gidilen en uzak yol $\frac{4\Delta}F$. Enerji: $F\cdot\frac{4\Delta}F=4\Delta$ = bant genişliği ✓`],'bol4',R`$x-x_0=\frac{2\Delta}F\left(1-\cos\frac{Fat}\hbar\right)$. Hayır, gidip gelir (Bloch salınımı). Periyot $\frac{2\pi\hbar}{Fa}$.`],
+['x50','dipol',3,0,'Dejenere Dipol Canavarı',R`Hidrojenin 2s ve 2p₀ durumları aynı enerjide, $\langle2s|z|2p_0\rangle=-3a_0$. $V=eEz$ alanı açılıyor. Yalnızca bu iki durumla enerji kaymalarını ve özketleri bul. Kayma neden $E$ ile <b>doğrusal</b>?`,R`2×2 matris. Köşegeni parite belirler.`,[R`Parite: $\langle2s|z|2s\rangle=\langle2p_0|z|2p_0\rangle=0$`,R`$V=\begin{pmatrix}0&-3eEa_0\\-3eEa_0&0\end{pmatrix}$`,R`Özdeğerler $\pm3eEa_0$, özketler $\frac1{\sqrt2}(|2s\rangle\mp|2p_0\rangle)$`,R`Dejenere olduğundan karışım hemen, küçük alanda bile tam olur: $\langle z\rangle=\pm3a_0$ hazır bir dipoldür.`],'bol4',R`$\Delta E=\pm3eEa_0$. Özketler yarı yarıya karışım. Dejenerelik sayesinde dipol hazır, kayma doğrusal.`]];
 const ALL=Q.concat(M),BOL=[['bol0','Chapter 0: Klasik mekanik'],['bol1','Chapter 1: Temel kavramlar'],['bol2','Chapter 2: Kuantum dinamiği'],['bol3','Chapter 3: Açısal momentum'],['bol4','Chapter 4: Simetri']];
 
-const F=[['Temel komütatör',R`[J_i,J_j]=i\hbar\varepsilon_{ijk}J_k`],['Çarpım kuralı',R`[AB,C]=A[B,C]+[A,C]B`],['Merdiven komütatörleri',R`[J_z,J_\pm]=\pm\hbar J_\pm,\quad[J_+,J_-]=2\hbar J_z`],['Merdiven etkisi',R`J_\pm|j,m\rangle=\hbar\sqrt{(j\mp m)(j\pm m+1)}|j,m\pm1\rangle`],['Çarpımlar',R`J_\mp J_\pm=J^2-J_z^2\mp\hbar J_z`],['Dönme',R`D_n(\phi)=e^{-iJ_n\phi/\hbar}`],['Spin 1/2 dönmesi',R`\cos\tfrac\phi2-i\sigma_n\sin\tfrac\phi2`],['Yoğunluk',R`\langle A\rangle=\mathrm{Tr}(\rho A),\quad\rho=\tfrac12(1+\mathbf P\cdot\boldsymbol\sigma)`],['Entropi',R`\sigma=-\mathrm{Tr}(\rho\ln\rho)`],['Isıl denge',R`\rho=e^{-\beta H}/Z`],['Yörünge',R`L_z=-i\hbar\,\partial_\phi`],['L²',R`L^2=-\hbar^2\left[\tfrac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\tfrac1{\sin^2\theta}\partial_\phi^2\right]`],['Toplama',R`|j_1-j_2|\le j\le j_1+j_2`],['Skaler çarpım',R`\mathbf J_1\cdot\mathbf J_2=\tfrac12(J^2-J_1^2-J_2^2)`],['Schwinger',R`J_+=\hbar a_+^\dagger a_-,\quad j=\tfrac{n_++n_-}2,\ m=\tfrac{n_+-n_-}2`],['Schwinger keti',R`|j,m\rangle=\frac{(a_+^\dagger)^{j+m}(a_-^\dagger)^{j-m}}{\sqrt{(j+m)!(j-m)!}}|0\rangle`],['Magnon',R`\omega(k)=4JS\sin^2\tfrac{ka}2`],['Singlet korelasyonu',R`E=-\cos\theta`],['Hamilton denklemleri',R`\dot q=\frac{\partial H}{\partial p},\quad\dot p=-\frac{\partial H}{\partial q}`],['Poisson → komütatör',R`\{A,B\}\to\frac{[A,B]}{i\hbar}`],['Belirsizlik',R`\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|`],['Öteleme',R`T(l)=e^{-ipl/\hbar},\quad[x,p]=i\hbar`],['Fourier',R`\langle x|p\rangle=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}`],['Zaman evrimi',R`U=e^{-iHt/\hbar}`],['Heisenberg denklemi',R`\frac{dA}{dt}=\frac{[A,H]}{i\hbar}`],['Osilatör: x ve p',R`x=\sqrt{\tfrac\hbar{2m\omega}}(a+a^\dagger),\ p=i\sqrt{\tfrac{m\hbar\omega}2}(a^\dagger-a)`],['Osilatör: ⟨x²⟩, ⟨p²⟩',R`\tfrac\hbar{2m\omega}(2n+1),\quad\tfrac{m\hbar\omega}2(2n+1)`],['Olasılık akısı',R`\mathbf J=\tfrac\hbar m\mathrm{Im}(\psi^*\nabla\psi)`],['WKB',R`\int_{x_1}^{x_2}\!\sqrt{2m(E-V)}\,dx=(n+\tfrac12)\pi\hbar`],['Pauli çarpımı',R`\sigma_i\sigma_j=\delta_{ij}+i\varepsilon_{ijk}\sigma_k`],['Baker-Hausdorff',R`e^{G}Ae^{-G}=A+[G,A]+\tfrac1{2!}[G,[G,A]]+\cdots`],['Simetri ve korunum',R`[G,H]=0\Rightarrow\frac{dG}{dt}=0`],['Parite',R`\pi^\dagger\mathbf x\pi=-\mathbf x,\ \pi^\dagger\mathbf p\pi=-\mathbf p,\ \pi^\dagger\mathbf L\pi=\mathbf L`],['Parite: Y ve osilatör',R`\pi Y_l^m=(-1)^lY_l^m,\quad\pi|n\rangle=(-1)^n|n\rangle`],['Çift kuyu',R`E=E_0\mp t,\quad P_L=\sin^2\tfrac{t\tau}\hbar`],['En üst harmonik',R`Y_l^l=\tfrac{(-1)^l}{2^ll!}\sqrt{\tfrac{(2l+1)!}{4\pi}}\,\sin^l\theta\,e^{il\phi}`],['D ve Y',R`D^{(l)}_{m0}=\sqrt{\tfrac{4\pi}{2l+1}}\,[Y_l^m]^*`]];
+const F=[['Temel komütatör',R`[J_i,J_j]=i\hbar\varepsilon_{ijk}J_k`],['Çarpım kuralı',R`[AB,C]=A[B,C]+[A,C]B`],['Merdiven komütatörleri',R`[J_z,J_\pm]=\pm\hbar J_\pm,\quad[J_+,J_-]=2\hbar J_z`],['Merdiven etkisi',R`J_\pm|j,m\rangle=\hbar\sqrt{(j\mp m)(j\pm m+1)}|j,m\pm1\rangle`],['Çarpımlar',R`J_\mp J_\pm=J^2-J_z^2\mp\hbar J_z`],['Dönme',R`D_n(\phi)=e^{-iJ_n\phi/\hbar}`],['Spin 1/2 dönmesi',R`\cos\tfrac\phi2-i\sigma_n\sin\tfrac\phi2`],['Yoğunluk',R`\langle A\rangle=\mathrm{Tr}(\rho A),\quad\rho=\tfrac12(1+\mathbf P\cdot\boldsymbol\sigma)`],['Entropi',R`\sigma=-\mathrm{Tr}(\rho\ln\rho)`],['Isıl denge',R`\rho=e^{-\beta H}/Z`],['Yörünge',R`L_z=-i\hbar\,\partial_\phi`],['L²',R`L^2=-\hbar^2\left[\tfrac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\tfrac1{\sin^2\theta}\partial_\phi^2\right]`],['Toplama',R`|j_1-j_2|\le j\le j_1+j_2`],['Skaler çarpım',R`\mathbf J_1\cdot\mathbf J_2=\tfrac12(J^2-J_1^2-J_2^2)`],['Schwinger',R`J_+=\hbar a_+^\dagger a_-,\quad j=\tfrac{n_++n_-}2,\ m=\tfrac{n_+-n_-}2`],['Schwinger keti',R`|j,m\rangle=\frac{(a_+^\dagger)^{j+m}(a_-^\dagger)^{j-m}}{\sqrt{(j+m)!(j-m)!}}|0\rangle`],['Magnon',R`\omega(k)=4JS\sin^2\tfrac{ka}2`],['Singlet korelasyonu',R`E=-\cos\theta`],['Hamilton denklemleri',R`\dot q=\frac{\partial H}{\partial p},\quad\dot p=-\frac{\partial H}{\partial q}`],['Poisson → komütatör',R`\{A,B\}\to\frac{[A,B]}{i\hbar}`],['Belirsizlik',R`\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|`],['Öteleme',R`T(l)=e^{-ipl/\hbar},\quad[x,p]=i\hbar`],['Fourier',R`\langle x|p\rangle=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}`],['Zaman evrimi',R`U=e^{-iHt/\hbar}`],['Heisenberg denklemi',R`\frac{dA}{dt}=\frac{[A,H]}{i\hbar}`],['Osilatör: x ve p',R`x=\sqrt{\tfrac\hbar{2m\omega}}(a+a^\dagger),\ p=i\sqrt{\tfrac{m\hbar\omega}2}(a^\dagger-a)`],['Osilatör: ⟨x²⟩, ⟨p²⟩',R`\tfrac\hbar{2m\omega}(2n+1),\quad\tfrac{m\hbar\omega}2(2n+1)`],['Olasılık akısı',R`\mathbf J=\tfrac\hbar m\mathrm{Im}(\psi^*\nabla\psi)`],['WKB',R`\int_{x_1}^{x_2}\!\sqrt{2m(E-V)}\,dx=(n+\tfrac12)\pi\hbar`],['Pauli çarpımı',R`\sigma_i\sigma_j=\delta_{ij}+i\varepsilon_{ijk}\sigma_k`],['Baker-Hausdorff',R`e^{G}Ae^{-G}=A+[G,A]+\tfrac1{2!}[G,[G,A]]+\cdots`],['Simetri ve korunum',R`[G,H]=0\Rightarrow\frac{dG}{dt}=0`],['Parite',R`\pi^\dagger\mathbf x\pi=-\mathbf x,\ \pi^\dagger\mathbf p\pi=-\mathbf p,\ \pi^\dagger\mathbf L\pi=\mathbf L`],['Parite: Y ve osilatör',R`\pi Y_l^m=(-1)^lY_l^m,\quad\pi|n\rangle=(-1)^n|n\rangle`],['Çift kuyu',R`E=E_0\mp t,\quad P_L=\sin^2\tfrac{t\tau}\hbar`],['Örgü',R`V(x+a)=V(x)\Rightarrow[H,T(a)]=0`],['Bloch keti',R`|\theta\rangle=\sum_ne^{in\theta}|n\rangle,\ T(a)|\theta\rangle=e^{-i\theta}|\theta\rangle`],['Bant',R`E(k)=E_0-2\Delta\cos ka`],['Bloch teoremi',R`\psi_k=e^{ikx}u_k(x),\ u_k(x+a)=u_k(x)`],['En üst harmonik',R`Y_l^l=\tfrac{(-1)^l}{2^ll!}\sqrt{\tfrac{(2l+1)!}{4\pi}}\,\sin^l\theta\,e^{il\phi}`],['D ve Y',R`D^{(l)}_{m0}=\sqrt{\tfrac{4\pi}{2l+1}}\,[Y_l^m]^*`]];
 
 
 /* ---------- kayıt: her not ayrı belge, en yeni olan geçerli ---------- */
@@ -1307,7 +1710,22 @@ ciftkuyu:{t:'Duvardan sızan parçacık',h:270,a:1,c:[O('o','Durum',[['R','Sağd
  s:v=>v.o=='R'?`Parçacık sağ ile sol arasında gidip geliyor. Duvar yükseldikçe t küçülür ve geçiş yavaşlar.`:v.o=='S'?'Düğüm yok, enerji E₀ − t: taban durum. Zamanla hiçbir şey değişmez.':'Ortada sıfırdan geçiyor, enerji E₀ + t. Olasılık yine yarı yarıya.'},
 ileri:{t:'Bell: kuantum, önceden yazılmış cevaplardan daha uyumlu',h:240,c:[S('q','Eksenler arası açı',0,180,5,45,'°')],
  d(v){const X=a=>42+a*300/180,Y=e=>112-e*82,q=v.q;return ln(42,20,42,205,dim)+[1,0,-1].map(k=>ln(42,Y(k),345,Y(k),dim,1)+tx(36,Y(k)+5,String(k).replace('-','−'),w,'end',14)).join('')+pl(fn(a=>-1+a/90,0,180,X,Y,2),y,2.5,'none',ds)+pl(fn(a=>-cos(a*D),0,180,X,Y),p,3.5)+ci(X(q),Y(-cos(q*D)),7,p)+ci(X(q),Y(-1+q/90),6,y)+[0,90,180].map(a=>tx(X(a),224,a+'°',w,'middle',14)).join('')+tx(195,160,'● kuantum',p,'start')+tx(195,182,'● önceden yazılmış',y,'start')},
- s:v=>{const S=abs(3*cos(v.q*D)-cos(3*v.q*D));return`Bu açıyla sıralanan dört ölçümden CHSH toplamı ${n2(S)}. ${S>2.005?'2’yi aştı: hiçbir “gizli cevap anahtarı” bunu yapamaz.':'Klasik sınır 2’yi aşmıyor. 45°’yi dene.'}`}}
+ s:v=>{const S=abs(3*cos(v.q*D)-cos(3*v.q*D));return`Bu açıyla sıralanan dört ölçümden CHSH toplamı ${n2(S)}. ${S>2.005?'2’yi aştı: hiçbir “gizli cevap anahtarı” bunu yapamaz.':'Klasik sınır 2’yi aşmıyor. 45°’yi dene.'}`}},
+dipol:{t:'Yük hangi tarafa kaymış?',h:255,c:[S('e','Alan qEa / t',-4,4,.25,0,'')],
+ d(v){const X=x=>180+x*46,Y=q=>205-q*150,m=v.e/sqrt(1+v.e*v.e),r=(1+m)/2,g=c=>x=>exp(-((x-c)**2)/.55),f=x=>.75*(r*g(1.75)(x)**2+(1-r)*g(-1.75)(x)**2)+.3*sqrt(r*(1-r))*g(1.75)(x)*g(-1.75)(x),V=x=>{const u=x/1.75;return .22+(abs(u)<1?.5*(1-u*u)**2:.9*(u*u-1)**2)-v.e*x*.03};return pl(fn(V,-2.7,2.7,X,Y,100),b,3)+pl([[X(-3.6),205],...fn(f,-3.6,3.6,X,Y),[X(3.6),205]],p,3,'#ffb3a144')+ln(X(-1.75),222,X(1.75),222,dim,3)+ln(180,215,180,229,dim)+ci(X(1.75*m),222,8,y)+tx(180,249,'⟨x⟩ = '+n2(m)+' a',y)+tx(180,20,'● olasılık',p)},
+ s:v=>v.e==0?'Alan yok: iki taraf eşit, ortalama tam ortada. Dipol sıfır.':`Alan simetriyi bozdu, parçacık ${v.e>0?'sağa':'sola'} kaydı. Alanı sıfıra getir, dipol kaybolur.`},
+orgu:{t:'Koridoru kaydır',h:220,c:[S('l','Kaydırma l / a',0,2,.05,.3,'')],
+ d(v){const X=x=>20+x*64,Y=q=>150-q*90,V=x=>.5-.5*cos(2*PI*x)*.8+.12*sin(4*PI*x),ok=abs(v.l-Math.round(v.l))<.001;return pl(fn(V,0,5,X,Y,200),b,ok?6:3)+pl(fn(x=>V(x+v.l),0,5,X,Y,200),y,2.5,'none','stroke-dasharray="7 5"')+[0,1,2,3,4,5].map(i=>ci(X(i),178,6,p)).join('')+ln(X(1),198,X(2),198,w,2)+ln(X(1),193,X(1),203)+ln(X(2),193,X(2),203)+tx(X(1.5),216,'a')+tx(12,22,'● V(x)',b,'start')+tx(348,22,'● V(x + l)',y,'end')},
+ s:v=>abs(v.l-Math.round(v.l))<.001?(v.l<.001?'Kaydırma yok. Çubuğu oynat.':'Tam üst üste geldi: tam adımda H fark etmez, [H, T] = 0.'):'Üst üste gelmiyor: bu kaydırma simetri değil. l / a = 1 yap.'},
+tetaket:{t:'Her odanın kendi oku var',h:205,c:[S('q','θ (derece)',-180,180,15,45,'°'),O('k','Kaydır',[[0,'|θ⟩'],[1,'T|θ⟩: bir oda kaydır']])],
+ d(v){const R0=20;return[-3,-2,-1,0,1,2,3].map(n=>{const x=180+n*49,a=(n-(+v.k))*v.q*D,o=n*v.q*D;return rc(x-22,50,44,84,'#ffffff14')+ci(x,92,R0,'none',dim,1.5)+(+v.k?ar(x,92,x+R0*cos(o),92-R0*sin(o),'#ffffff55',3):'')+ar(x,92,x+R0*cos(a),92-R0*sin(a),n==0?y:p,4)+tx(x,156,String(n).replace('-','−'))}).join('')+tx(180,28,'ok = e^(inθ)',w)+tx(180,184,'oda numarası n',w)},
+ s:v=>+v.k?`Her ok aynı açıyla, ${n2(-v.q,0)}° döndü. Hepsi aynı döndüğü için ket aynı: T|θ⟩ = e^(−iθ)|θ⟩.`:v.q==0?'Bütün oklar aynı yönde: bandın en altı.':abs(v.q)==180?'Komşular tam ters: bandın en üstü.':'Sağa her adımda ok θ kadar döner. Şimdi kaydırmayı dene.'},
+sikibag:{t:'Bir seviye banda açılıyor',h:250,c:[S('n','Kuyu sayısı N',1,30,1,2,''),S('g','Sızma Δ',0,1,.05,.6,'')],
+ d(v){const Y=e=>120-e*42;return ln(50,Y(0),310,Y(0),dim,1.5,ds)+Array.from({length:v.n},(_,k)=>ln(90,Y(-2*v.g*cos((k+1)*PI/(v.n+1))),270,Y(-2*v.g*cos((k+1)*PI/(v.n+1))),p,v.n>15?1.6:2.6)).join('')+ln(60,Y(2*v.g),300,Y(2*v.g),y,1.5,ds)+ln(60,Y(-2*v.g),300,Y(-2*v.g),y,1.5,ds)+tx(44,Y(0)+5,'E₀',w,'end')+tx(180,Y(2*v.g)-8,'E₀ + 2Δ',y)+tx(180,Y(-2*v.g)+20,'E₀ − 2Δ',y)+tx(180,240,v.n+' kuyu, '+v.n+' seviye')},
+ s:v=>v.g==0?'Sızma yok: bütün seviyeler E₀’da üst üste.':v.n==1?'Tek kuyu, tek seviye. Kuyu ekle.':v.n==2?'Çift kuyu: iki seviye, |S⟩ ve |A⟩.':'Kuyu arttıkça seviyeler sıklaşır ve sarı sınırların arasını doldurur: bant.'},
+bloch:{t:'Bant ve dalga',h:330,c:[S('k','ka (derece)',-180,180,10,40,'°')],
+ d(v){const X=a=>180+a*140/180,Y=e=>95-e*32,q=v.k*D,xs=x=>180+x*36,ys=f=>258-f*36,u=x=>.35+.65*cos(PI*x)**4;return ln(180,20,180,165,dim)+ln(40,95,320,95,dim,1,ds)+pl(fn(a=>-2*cos(a*D),-180,180,X,Y),w,3)+ci(X(v.k),Y(-2*cos(q)),8,y)+tx(40,184,'−π/a')+tx(180,184,'k = 0')+tx(320,184,'π/a')+tx(188,20,'E(k)',w,'start')+ln(18,258,342,258,dim,1)+pl(fn(x=>cos(q*x),-4.5,4.5,xs,ys,260),b,2,'none',ds)+pl(fn(x=>cos(q*x)*u(x),-4.5,4.5,xs,ys,260),p,3)+[-4,-3,-2,-1,0,1,2,3,4].map(n=>ci(xs(n),304,5,w)).join('')+tx(20,325,'● ψ (gerçel kısım)',p,'start',14)+tx(340,325,'● düz dalga',b,'end',14)},
+ s:v=>v.k==0?'Bütün atomlarda aynı işaret: enerji en düşük.':abs(v.k)==180?'Bölgenin sınırı: komşu atomlar ters işaretli, enerji en yüksek.':'Pembe dalga her atomda tepe yapıyor. Tepelerin boyunu mavi düz dalga belirliyor.'}
 }})();
 const VV={};let vtok=0;
 const vctl=(c,i,v)=>c.y==='b'?`<button data-b="${i}">${c.l}</button>`:c.y==='s'?`<label class="vsel">${c.l}<select data-c="${i}">${c.o.map(o=>`<option value="${o[0]}" ${String(v[c.k])===String(o[0])?'selected':''}>${o[1]}</option>`).join('')}</select></label>`:`<label class="vr"><span>${c.l}: <b id="vl${i}"></b></span><input type="range" data-c="${i}" min="${c.a}" max="${c.e}" step="${c.s}" value="${v[c.k]}"></label>`;
@@ -1334,9 +1752,9 @@ mag:['Magnon enerjisi',()=>{const Z=pick([.5,1,1.5,2]),k=pick([[0,'0',1],[60,R`\
 
 
 /* ---------- ekranlar ---------- */
-const GR=[['Önce bunlar: kuantumun dili',['durum','temel','operator','iyiket','hermit','olcum','komutator','dalga','zaman','spinor','osilator']],['Chapter 0: Klasik mekanik',['lagrange','matrisham','poisson']],['Chapter 1: Temel kavramlar',['stern','matris3','spinturet','uyumlu','oteleme','gauss']],['Chapter 2: Kuantum dinamiği',['evrim','presesyon','heisenberg','osilturet','osilzaman','aki','wkb']],['Chapter 3: Dönme ve spin',['donme','so3','spin','su2','euler','yogunluk']],['Chapter 3: Açısal momentum',['merdiven','dmatris','yorunge','ylm','toplama']],['Chapter 4: Simetri ve parite',['simetri','parite','dalgaparite','ciftkuyu']],['Hocanın slaytları ve ileri konular',['schwinger','magnon','ileri']]];
+const GR=[['Önce bunlar: kuantumun dili',['durum','temel','operator','iyiket','hermit','olcum','komutator','dalga','zaman','spinor','osilator']],['Chapter 0: Klasik mekanik',['lagrange','matrisham','poisson']],['Chapter 1: Temel kavramlar',['stern','matris3','spinturet','uyumlu','oteleme','gauss']],['Chapter 2: Kuantum dinamiği',['evrim','presesyon','heisenberg','osilturet','osilzaman','aki','wkb']],['Chapter 3: Dönme ve spin',['donme','so3','spin','su2','euler','yogunluk']],['Chapter 3: Açısal momentum',['merdiven','dmatris','yorunge','ylm','toplama']],['Chapter 4: Simetri, parite ve örgü',['simetri','parite','dalgaparite','ciftkuyu','dipol','orgu','tetaket','sikibag','bloch']],['Hocanın slaytları ve ileri konular',['schwinger','magnon','ileri']]];
 const ORD=GR.flatMap(x=>x[1]),les=id=>L.find(x=>x.id===id),st=q=>val('q-'+q[0]);
-const GX=[['','Bra, ket, operatör, ölçüm: dersin alfabesi.'],['bol0','Lagrange, Hamilton ve Poisson parantezleri.'],['bol1','Stern-Gerlach, matrisler, öteleme ve Gauss paketi.'],['bol2','Zaman evrimi, Heisenberg resmi, osilatör ve WKB.'],['bol3','Dönmeler, SU(2), Euler açıları ve yoğunluk operatörü.'],['bol3','J² ve J_z, d matrisi, yörünge ve toplama.'],['bol4','Korunum yasaları, ayna simetrisi ve tünelleme.'],['','Schwinger, magnon, Bell ve Wigner-Eckart.']];
+const GX=[['','Bra, ket, operatör, ölçüm: dersin alfabesi.'],['bol0','Lagrange, Hamilton ve Poisson parantezleri.'],['bol1','Stern-Gerlach, matrisler, öteleme ve Gauss paketi.'],['bol2','Zaman evrimi, Heisenberg resmi, osilatör ve WKB.'],['bol3','Dönmeler, SU(2), Euler açıları ve yoğunluk operatörü.'],['bol3','J² ve J_z, d matrisi, yörünge ve toplama.'],['bol4','Korunum yasaları, ayna simetrisi, tünelleme, örgü ve Bloch teoremi.'],['','Schwinger, magnon, Bell ve Wigner-Eckart.']];
 const gi=id=>GR.findIndex(g=>g[1].includes(id)),no=id=>ORD.indexOf(id)+1;
 /* yol çubuğu ve araç satırı */
 const cr=a=>`<p class="cr">${a.map((x,i)=>x[0]?`<a href="#${x[0]}">${x[1]}</a>`:`<span>${x[1]}</span>`).join('<i>/</i>')}</p>`;
@@ -1368,15 +1786,17 @@ function lesson(id){const x=les(id),i=ORD.indexOf(id),n=Q.filter(q=>q[1]===id).l
  if($('ok')){$('ok').onclick=()=>{put('ok-'+id,val('ok-'+id)==='1'?'':'1',1);okb(id)};okb(id)}}
 function okb(id){const o=val('ok-'+id)==='1';$('ok').textContent=o?'Anladım ✓':'Anladım';$('ok').setAttribute('aria-pressed',o)}
 /* sorular: önce konu seç, sonra tek tek çöz */
-const SET=id=>id==='benim'?Q.filter(q=>q[0][0]==='p'):id==='hoca'?Q.filter(q=>q[3]):id==='tekrar'?ALL.filter(q=>st(q)==='no'):id.startsWith('bol')?M.filter(q=>q[8]===id):id.startsWith('cv-')?M.filter(q=>q[1]===id.slice(3)):/^gr\d$/.test(id)?Q.filter(q=>GR[id[2]][1].includes(q[1])):Q.filter(q=>q[1]===id);
+const FN=['1','2','3'],VZ1={vize1:'i',vize2:'u',vize3:'j'},SET=id=>VZ1[id]?Q.filter(q=>q[0][0]===VZ1[id]):/^final\d$/.test(id)?Q.filter(q=>q[0].startsWith('z'+id[5])):id==='benim'?Q.filter(q=>q[0][0]==='p'):id==='hoca'?Q.filter(q=>q[3]):id==='tekrar'?ALL.filter(q=>st(q)==='no'):id.startsWith('bol')?M.filter(q=>q[8]===id):id.startsWith('cv-')?M.filter(q=>q[1]===id.slice(3)):/^gr\d$/.test(id)?Q.filter(q=>GR[id[2]][1].includes(q[1])):Q.filter(q=>q[1]===id);
 const cnt=a=>`${a.filter(q=>st(q)==='ok').length} / ${a.length}`;
-function qhome(){const t=SET('tekrar').length;V().innerHTML=`<h2>Sorular</h2><p>Bir başlık aç, konunu seç. Sorular tek tek gelir. Şimdiye kadar ${Q.length} sorudan ${Q.filter(q=>st(q)==='ok').length} tanesini bildin.</p><div class="lk" style="margin-bottom:20px"><a href="#sinav">Sınava hazırlık: kendini ölç</a></div>`+tgs([tg('sb','Kendi sorularım',rows(SET('benim').map(q=>['set-benim-'+q[0],esc(q[4]),{ok:'Bildim ✓',no:'Tekrar'}[st(q)]||'Hocaya'])),cnt(SET('benim')),true),tg('sk','Karma',rows([['set-hoca','Hocanın çözdükleri',cnt(SET('hoca'))],['set-tekrar','Tekrar bakacaklarım',t+' soru'],['alistirma','Rastgele sayılarla alıştırma']]))].concat(GR.map((g,i)=>tg('s'+i,g[0],rows(g[1].filter(id=>SET(id).length).map(id=>['set-'+id,les(id).t,cnt(SET(id))])),cnt(Q.filter(q=>g[1].includes(q[1])))))))}
+function qhome(){const t=SET('tekrar').length;V().innerHTML=`<h2>Sorular</h2><p>Bir başlık aç, konunu seç. Sorular tek tek gelir. Şimdiye kadar ${Q.length} sorudan ${Q.filter(q=>st(q)==='ok').length} tanesini bildin.</p><div class="lk" style="margin-bottom:20px"><a href="#sinav">Sınava hazırlık: kendini ölç</a></div>`+tgs([tg('sb','Kendi sorularım',rows(SET('benim').map(q=>['set-benim-'+q[0],esc(q[4]),{ok:'Bildim ✓',no:'Tekrar'}[st(q)]||'Hocaya'])),cnt(SET('benim')),true),tg('sf','Final provası',rows([['set-final4','Hoca tarzı final: 7 soru, 4 seç',cnt(SET('final4'))]].concat(FN.map(n=>['set-final'+n,'Yazılı final '+n,cnt(SET('final'+n))]))),'4 sınav',true),tg('sk','Karma',rows([['set-hoca','Hocanın çözdükleri',cnt(SET('hoca'))],['set-tekrar','Tekrar bakacaklarım',t+' soru'],['alistirma','Rastgele sayılarla alıştırma']]))].concat(GR.map((g,i)=>tg('s'+i,g[0],rows(g[1].filter(id=>SET(id).length).map(id=>['set-'+id,les(id).t,cnt(SET(id))])),cnt(Q.filter(q=>g[1].includes(q[1])))))))}
 /* canavarlar: çöz, sonra Kontrol et */
 function mhome(){const y=M.filter(q=>st(q)==='ok').length;V().innerHTML=`<h2>Sakurai Bölüm Sonu Canavarları</h2><p>${M.length} canavardan ${y} tanesini yendin. Önce kendin çöz, sonra <b>Kontrol et</b> düğmesine bas.</p>`+tgs(BOL.map(([id,t],i)=>tg('m'+i,t,rows(SET(id).map(q=>['set-'+id+'-'+q[0],esc(q[4]),{ok:'Yendin ✓',no:'Rövanş'}[st(q)]||lev[q[2]]])),cnt(SET(id)))))+'<p class="soft" style="margin-top:24px">Sorular kitaptan kopya değil. Sakurai\'nin bölüm sonu konularını ve tekniklerini çalıştıran özgün sorular.</p>'}
+/* vizeler: hocanın sordukları */
+function vhome(){const R1=id=>rows(SET(id).map((q,i)=>['set-'+id+'-'+q[0],(i+1)+'. '+esc(q[4]),{ok:'Bildim ✓',no:'Tekrar'}[st(q)]||'Çöz']));V().innerHTML=`<h2>Vizeler</h2><p>Hocanın sınavlarda sordukları. Önce kâğıda çöz, sonra çözümü aç.</p>`+tgs([['vize3','3. vize'],['vize2','2. vize'],['vize1','1. vize (hatırlananlar)'],['final4','Hoca tarzı final provası']].map(([id,t],i)=>tg('vz'+i,t,R1(id),cnt(SET(id)),!i)))+`<h3>Birden çok sınavda çıkanlar</h3><ul><li><b>Kendi sorun:</b> 2. ve 3. vizede. <a href="#set-vize3-j6">Hazır çözüm</a></li><li><b>[A, H] = 0 ne demek?</b> 2. ve 3. vizede; [A, B] = 0 olarak 1. vizede. <a href="#set-vize3-j4">Yedi maddelik cevap</a></li><li><b>x, p ve fonksiyonlarıyla komütatör:</b> 1. ve 2. vizede. <a href="#set-vize1-i3">Kural</a></li><li><b>Hermitiklik:</b> 1. ve 2. vizede. <a href="#set-vize1-i4">İspat</a></li><li><b>Öteleme operatörü:</b> 1. ve 3. vizede. <a href="#set-vize1-i5">İspat</a></li></ul>`}
 let cs='',ca=[],ci=0;const lev=['','Isınma','Orta','Zor'];
-function openSet(id){const b=id.match(/^(bol\d|benim)-(\w+)$/);if(b){cs=b[1];ca=SET(cs);ci=Math.max(0,ca.findIndex(q=>q[0]===b[2]));card();return}if(cs!==id||!ca.length){cs=id;ca=SET(id);ci=Math.max(0,ca.findIndex(q=>!st(q)))}card()}
+function openSet(id){const b=id.match(/^(bol\d|benim|vize\d|final4)-(\w+)$/);if(b){cs=b[1];ca=SET(cs);ci=Math.max(0,ca.findIndex(q=>q[0]===b[2]));card();return}if(cs!==id||!ca.length){cs=id;ca=SET(id);ci=Math.max(0,ca.findIndex(q=>!st(q)))}card()}
 function card(){const q=ca[ci];if(!q){V().innerHTML='<a class="back" href="#sorular">← Tüm konular</a><h2>Burada soru yok</h2><p>Bir soruda "Tekrar bakacağım" dersen buraya gelir.</p>';return}
- const c=q[8],l=cs.replace(/^cv-/,''),L1=les(l);V().innerHTML=`${cr([c?['canavarlar','Canavarlar']:['sorular','Sorular'],[0,L1?L1.t:cs==='benim'?'Kendi sorularım':cs==='hoca'?'Hocanın çözdükleri':cs==='tekrar'?'Tekrar bakacaklarım':cs[0]==='g'?GR[cs[2]][0]:BOL.find(b=>b[0]===cs)?.[1]||'']])}${L1?tool(l,c?'c':'s'):''}<div class="nums" role="group" aria-label="${c?'Canavarlar':'Sorular'}">${ca.map((y,i)=>`<button data-n="${i}" class="${st(y)}" ${i===ci?'aria-pressed="true"':''} aria-label="${i+1}. soru">${i+1}</button>`).join('')}</div><p class="soft">${c?'Canavar':'Soru'} ${ci+1} / ${ca.length} · ${lev[q[2]]}${q[3]?' · Hoca çözdü':''}</p><h2 style="font-size:26px">${esc(q[4])}</h2><div class="ask">${T(q[5])}</div>
+ const c=q[8],l=cs.replace(/^cv-/,''),L1=les(l);V().innerHTML=`${cr([c?['canavarlar','Canavarlar']:VZ1[cs]||cs==='final4'?['vizeler','Vizeler']:['sorular','Sorular'],[0,L1?L1.t:VZ1[cs]?cs[4]+'. vize':cs==='final4'?'Hoca tarzı final':cs.startsWith('final')?'Yazılı final '+cs[5]:cs==='benim'?'Kendi sorularım':cs==='hoca'?'Hocanın çözdükleri':cs==='tekrar'?'Tekrar bakacaklarım':cs[0]==='g'?GR[cs[2]][0]:BOL.find(b=>b[0]===cs)?.[1]||'']])}${L1?tool(l,c?'c':'s'):''}<div class="nums" role="group" aria-label="${c?'Canavarlar':'Sorular'}">${ca.map((y,i)=>`<button data-n="${i}" class="${st(y)}" ${i===ci?'aria-pressed="true"':''} aria-label="${i+1}. soru">${i+1}</button>`).join('')}</div><p class="soft">${c?'Canavar':'Soru'} ${ci+1} / ${ca.length} · ${lev[q[2]]}${q[3]?' · Hoca çözdü':''}</p><h2 style="font-size:26px">${esc(q[4])}</h2><div class="ask">${T(q[5])}</div>
  <div class="note">${area('c-'+q[0],'Benim çözümüm','Çözümünü ya da takıldığın yeri yaz')}</div><div class="row"><button id="hb">İpucu</button><button class="main" id="cb">${c?'Kontrol et':'Çözümü göster'}</button></div><p id="hint" hidden><b>İpucu:</b> ${T(q[6])}</p><div id="sol" hidden>${c?`<h3>Cevap</h3><div class="ans">${T(q[9])}</div><details><summary>Adım adım çözüm</summary>`:'<h3>Çözüm</h3>'}${TAM[q[0]]?`<p>${T(TAM[q[0]][0])}</p><ol class="tam">${TAM[q[0]][1].map(x=>`<li>${T(x)}</li>`).join('')}</ol><div class="ans"><b>Sonuç:</b> ${T(TAM[q[0]][2])}</div>`:`<ol>${q[7].map(x=>`<li>${T(x)}</li>`).join('')}</ol>`}${c?'</details><p>Kendi sonucunla karşılaştır.</p>':''}<div class="row"><button data-s="ok">${c?'Yendim':'Bildim'}</button><button data-s="no">${c?'Rövanş isterim':'Tekrar bakacağım'}</button></div><p><a href="#ders-${q[1]}">Anlamadıysan dersi: ${les(q[1]).t}</a></p></div>
  <div class="pn"><button id="pv" ${ci?'':'disabled'}>← Önceki</button><button id="nx" ${ci<ca.length-1?'':'disabled'}>Sonraki →</button></div>`;
  fill(V());V().querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ci=+b.dataset.n;card()});const pr=()=>V().querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st(q)));pr();
@@ -1441,14 +1861,19 @@ const HZ=[
 ['simetri','Simetri',R`$V(r)$ merkezi potansiyel. $j=2$ seviyesi en az kaç katlı dejeneredir?`,5,R`Dönme simetrisi: $2j+1=5$.`],
 ['parite','Simetri',R`Hangisi parite altında <b>tek</b>tir?`,[R`$\mathbf S\cdot\mathbf p$`,R`$\mathbf L\cdot\mathbf S$`,R`$\mathbf x\cdot\mathbf p$`,R`$\mathbf L$`],R`Tek sayıda tek çarpan var: yalnızca $\mathbf p$.`],
 ['dalgaparite','Simetri',R`$Y_3^1$'in parite özdeğeri kaçtır?`,-1,R`$(-1)^l=(-1)^3=-1$. $m$ önemli değil.`],
-['ciftkuyu','Simetri',R`Çift kuyuda $E_S=2$, $E_A=5$. Zıplama terimi $t$ kaçtır?`,1.5,R`$t=\frac{E_A-E_S}2$.`]];
+['ciftkuyu','Simetri',R`Çift kuyuda $E_S=2$, $E_A=5$. Zıplama terimi $t$ kaçtır?`,1.5,R`$t=\frac{E_A-E_S}2$.`],
+['dipol','Örgü ve dipol',R`Dejenere olmayan bir durumda $\langle\mathbf d\rangle=0$ olması için ne gerekir?`,[R`$[H,\pi]=0$`,R`$[H,\mathbf p]=0$`,R`$[H,\mathbf x]=0$`,R`$[H,\mathbf L]=0$`],R`Parite simetrisi varsa durum ya çift ya tek olur. $\mathbf d$ tek olduğundan ortalaması sıfırdır.`],
+['orgu','Örgü ve dipol',R`Örgüde ($V(x+a)=V(x)$) hangisi $H$ ile komüt eder?`,[R`$T(a)$`,R`$p$`,R`$x$`,R`$T(a/2)$`],R`Yalnızca tam örgü adımı simetridir. $V(x)$ olduğu için $p$ korunmaz.`],
+['tetaket','Örgü ve dipol',R`$T(a)|\theta\rangle$ neye eşittir?`,[R`$e^{-i\theta}|\theta\rangle$`,R`$|\theta+a\rangle$`,R`$\theta|\theta\rangle$`,R`$E_0|\theta\rangle$`],R`Sayaç bir kayar, her terimden $e^{-i\theta}$ çıkar.`],
+['sikibag','Örgü ve dipol',R`$E(k)=E_0-2\Delta\cos ka$, $\Delta=0{,}5$ eV. Bant genişliği kaç eV?`,2,R`En üst eksi en alt: $4\Delta=2$ eV.`],
+['bloch','Örgü ve dipol',R`$\psi_k=e^{ikx}u_k(x)$ dalgasında $a$ ile tekrar etmeyen hangisidir?`,[R`$\psi_k(x)$`,R`$u_k(x)$`,R`$|\psi_k(x)|^2$`,R`$V(x)$`],R`$\psi_k(x+a)=e^{ika}\psi_k(x)$: faz eklenir.`]];
 let EX=null;
 const shf=a=>{a=[...a];for(let i=a.length;i>1;){const k=Math.floor(Math.random()*i--);[a[i],a[k]]=[a[k],a[i]]}return a};
 const hist=()=>{try{const a=JSON.parse(val('sinav')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
-const HL=[['merdiven','J± katsayılarını türetmek'],['dmatris','j = 1 için d matrisini türetmek'],['osilturet','Osilatörde ⟨x²⟩ ve ⟨p²⟩ hesabı'],['matris3','Matristen özdeğer, özket ve olasılık bulmak'],['spin','Spin 1/2 döndürmek (kendi sorun)'],['yogunluk','ρ yazmak, Tr ρ² ve ortalama bulmak'],['ylm','En üst küresel harmoniği L₊Y = 0’dan bulmak'],['ciftkuyu','Çift kuyunun 2×2 matrisini kurmak']];
+const HL=[['merdiven','J± katsayılarını türetmek'],['dmatris','j = 1 için d matrisini türetmek'],['osilturet','Osilatörde ⟨x²⟩ ve ⟨p²⟩ hesabı'],['matris3','Matristen özdeğer, özket ve olasılık bulmak'],['spin','Spin 1/2 döndürmek (kendi sorun)'],['yogunluk','ρ yazmak, Tr ρ² ve ortalama bulmak'],['ylm','En üst küresel harmoniği L₊Y = 0’dan bulmak'],['ciftkuyu','Çift kuyunun 2×2 matrisini kurmak'],['sikibag','|θ⟩ ketinden E₀ − 2Δcos θ’yı türetmek'],['bloch','Bloch teoremini yazıp ispatlamak']];
 function xgo(k){let q;if(k==='on')q=ON;else{const t=[...new Set(HZ.map(x=>x[1]))],a=t.map(n=>shf(HZ.filter(x=>x[1]===n))[0]);q=shf(a.concat(shf(HZ.filter(x=>!a.includes(x))).slice(0,12-a.length)))}
  EX={k,i:0,q:q.map(x=>({x,o:Array.isArray(x[3])?shf(x[3].map((_,i)=>i)):0,a:null}))};exam();scrollTo(0,0)}
-function exam(){if(!EX){const h=hist();V().innerHTML=`${cr([['sorular','Sorular'],[0,'Sınava hazırlık']])}<h2>Sınava hazırlık</h2><p>Notları kapat, kâğıt al. Cevapların doğru mu, test bitene kadar söylemem. Sonunda puanını ve zayıf konularını görürsün.</p><div class="lk"><a href="#sinav" data-g="on">Ön test: 6 soru</a><a href="#sinav" data-g="kr">Karma deneme: 12 soru</a></div><p class="soft">Karma denemede sorular her seferinde değişir ve her konudan en az biri gelir.</p>${h.length?`<h3>Son denemelerin</h3><table>${h.slice(-5).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</td><td>${x.k==='on'?'Ön test':'Karma'}</td><td><b>${+x.d} / ${+x.n}</b></td></tr>`).join('')}</table>`:''}<h3>Bakmadan yapabiliyor musun?</h3><p>Kâğıda bir kez baştan sona yazabildiğini işaretle.</p>${HL.map(([d,t],i)=>`<label class="hk"><input type="checkbox" id="hk${i}" ${val('hk-'+i)==='1'?'checked':''}><span>${t} <a href="#ders-${d}">Ders</a></span></label>`).join('')}`;
+function exam(){if(!EX){const h=hist();V().innerHTML=`${cr([['sorular','Sorular'],[0,'Sınava hazırlık']])}<h2>Sınava hazırlık</h2><p>Notları kapat, kâğıt al. Cevapların doğru mu, test bitene kadar söylemem. Sonunda puanını ve zayıf konularını görürsün.</p><div class="lk"><a href="#sinav" data-g="on">Ön test: 6 soru</a><a href="#sinav" data-g="kr">Karma deneme: 12 soru</a></div><p class="soft">Karma denemede sorular her seferinde değişir ve her konudan en az biri gelir.</p>${h.length?`<h3>Son denemelerin</h3><table>${h.slice(-5).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</td><td>${x.k==='on'?'Ön test':'Karma'}</td><td><b>${+x.d} / ${+x.n}</b></td></tr>`).join('')}</table>`:''}<h3>Hocanın sınav tarzı</h3><p>Altı ya da yedi kısa soru gelir, en iyi dört cevabın sayılır. Çoğu "ne söylersin, tanımla, hermitik mi, korunur mu" diye sorar. Son soruyu sen yazarsın.</p><div class="lk"><a href="#vizeler">Vizelerde çıkanlar</a><a href="#set-final4">Hoca tarzı final</a></div><h3>Yazılı final provası (daha zor)</h3><p>Her birinde 4 soru, 100 puan var. 120 dakika tut, kâğıda çöz, sonra çözümü aç.</p><div class="lk">${FN.map(n=>`<a href="#set-final${n}">Yazılı final ${n}</a>`).join('')}</div><h3>Bakmadan yapabiliyor musun?</h3><p>Kâğıda bir kez baştan sona yazabildiğini işaretle.</p>${HL.map(([d,t],i)=>`<label class="hk"><input type="checkbox" id="hk${i}" ${val('hk-'+i)==='1'?'checked':''}><span>${t} <a href="#ders-${d}">Ders</a></span></label>`).join('')}`;
   V().querySelectorAll('[data-g]').forEach(b=>b.onclick=e=>{e.preventDefault();xgo(b.dataset.g)});HL.forEach((_,i)=>$('hk'+i).onchange=e=>put('hk-'+i,e.target.checked?'1':'',1));return}
  const n=EX.q.length;if(EX.i>=n)return result();const c=EX.q[EX.i],[d,k,s,a]=c.x;
  V().innerHTML=`${cr([['sorular','Sorular'],[0,'Sınava hazırlık']])}<p class="soft">Soru ${EX.i+1} / ${n}</p><div class="pb"><i style="width:${100*EX.i/n}%"></i></div><div class="ask">${T(s)}</div><form id="xf">${c.o?c.o.map(i=>`<label class="op"><input type="radio" name="xo" value="${i}" ${c.a===i?'checked':''}><span>${T(a[i])}</span></label>`).join(''):`<input id="xa" autocomplete="off" aria-label="Cevabın" placeholder="Sayı yaz: 0,5 ya da 1/2" value="${c.a!=null&&c.a!==-1&&c.a!=='?'?esc(String(c.a)):''}">`}<p id="xe" class="soft" role="alert"></p><div class="row"><button class="main">${EX.i===n-1?'Bitir':'Sonraki'}</button><button type="button" id="xb">Bilmiyorum</button>${EX.i?'<button type="button" id="xg">Geri</button>':''}</div></form>`;
@@ -1464,11 +1889,11 @@ function result(){const R0=EX.q.map(c=>({c,ok:c.a!=='?'&&(c.o?c.a===0:Math.abs(n
 /* gezinme */
 function route(){const h=location.hash.slice(1),d=h.slice(5),s=h.slice(4);let t='dersler';
  if(h.startsWith('ders-')&&les(d))lesson(d);else if(h==='formuller')forms();
- else if(h.startsWith('set-')){t=/^(bol|cv-)/.test(s)?'canavarlar':'sorular';openSet(s)}else if(h==='canavarlar'){t=h;cs='';mhome()}else if(h==='sorular'){t=h;cs='';qhome()}else if(h==='sinav'){t='sorular';exam()}else if(h==='alistirma'){t='sorular';drill()}else if(h==='notlarim'){t=h;notes()}else home();
+ else if(h.startsWith('set-')){t=/^(vize|final4)/.test(s)?'vizeler':/^(bol|cv-)/.test(s)?'canavarlar':'sorular';openSet(s)}else if(h==='canavarlar'){t=h;cs='';mhome()}else if(h==='vizeler'){t=h;cs='';vhome()}else if(h==='sorular'){t=h;cs='';qhome()}else if(h==='sinav'){t='sorular';exam()}else if(h==='alistirma'){t='sorular';drill()}else if(h==='notlarim'){t=h;notes()}else home();
  menu(h.startsWith('ders-')?d:h.startsWith('set-')?s.replace(/^cv-/,''):h);mopen(false);document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 /* hesaptan veri gelince yalnızca liste ekranlarını yenile; yazılan alana dokunma */
-function marks(){const h=location.hash.slice(1);if(!h||['dersler','sorular','canavarlar'].includes(h)||(h==='sinav'&&!EX)||(h==='notlarim'&&!V().contains(document.activeElement)))route();else if(h.startsWith('ders-')&&$('ok')){okb(h.slice(5));menu(h.slice(5))}else if($('sol')){const q=ca[ci];V().querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st(q)))}}
+function marks(){const h=location.hash.slice(1);if(!h||['dersler','sorular','canavarlar','vizeler'].includes(h)||(h==='sinav'&&!EX)||(h==='notlarim'&&!V().contains(document.activeElement)))route();else if(h.startsWith('ders-')&&$('ok')){okb(h.slice(5));menu(h.slice(5))}else if($('sol')){const q=ca[ci];V().querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st(q)))}}
 function start(d){if(d?.S)for(const k in d.S)if(!S[k]||d.S[k].t>S[k].t)S[k]=d.S[k];OP=d?.OP||{};if(d?.cs){cs=d.cs;ca=d.ids.map(i=>ALL.find(q=>q[0]===i)).filter(Boolean);ci=Math.min(d.ci,ca.length-1)}route();connect()}
 window.claude?.hot?.snapshot?.(()=>({S,OP,cs,ci,ids:ca.map(q=>q[0])}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
